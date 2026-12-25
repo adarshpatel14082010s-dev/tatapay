@@ -1,17 +1,17 @@
 {
   "expo": {
-    "name": "Tata Pay",
-    "slug": "p09534dd8183c45dcb1bfbf350c76a67f",
+    "name": "TataPay",
+    "slug": "tatapay",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
-    "scheme": "p09534dd8183c45dcb1bfbf350c76a67f",
+    "scheme": "tatapay",
     "platforms": ["ios", "android", "web"],
     "ios": {
       "supportsTablet": false,
       "requireFullScreen": true,
-      "bundleIdentifier": "app.p09534dd8183c45dcb1bfbf350c76a67f"
+      "bundleIdentifier": "com.tatapay.app"
     },
     "web": {
       "bundler": "metro",
@@ -27,8 +27,11 @@
       "expo-font"
     ],
     "android": {
-      "package": "app.p09534dd8183c45dcb1bfbf350c76a67f",
+      "package": "com.tatapay.app",
       "versionCode": 2
+    },
+    "extra": {
+      "tatapayUrl": "https://mintpay-transit-hop.lovable.app"
     }
   }
 }
