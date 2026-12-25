@@ -98,7 +98,8 @@ export function AdminSettings() {
             <label className="field-label">USDT minimum<input className={input} type="number" min="1" step="1" value={settings.usdt_min_deposit} onChange={event => update('usdt_min_deposit', Number(event.target.value))} /></label>
             <label className="field-label">USDT maximum<input className={input} type="number" min="1" step="1" value={settings.usdt_max_deposit} onChange={event => update('usdt_max_deposit', Number(event.target.value))} /></label>
             <label className="field-label">INR per USDT<input className={input} type="number" min="0.01" step="0.01" value={settings.inr_per_usdt} onChange={event => update('inr_per_usdt', Number(event.target.value))} /></label>
-            <label className="field-label">Bonus percent<input className={input} type="number" min="0" max="99.99" step="0.01" value={settings.bonus_rate * 100} onChange={event => update('bonus_rate', Number(event.target.value) / 100)} /></label>
+            <label className="field-label">INR cashback percent<input className={input} type="number" min="0" max="99.99" step="0.01" value={settings.inr_bonus_rate * 100} onChange={event => update('inr_bonus_rate', Number(event.target.value) / 100)} /></label>
+            <label className="field-label">USDT bonus percent<input className={input} type="number" min="0" max="99.99" step="0.01" value={settings.bonus_rate * 100} onChange={event => update('bonus_rate', Number(event.target.value) / 100)} /></label>
             <label className="field-label">USDT TRC20 receiving address<input className={input} maxLength={128} value={settings.usdt_trc20_address} onChange={event => update('usdt_trc20_address', event.target.value.trim())} /></label>
             <label className="field-label">USDT BSC (BEP20) receiving address<input className={input} maxLength={128} value={settings.usdt_bsc20_address} onChange={event => update('usdt_bsc20_address', event.target.value.trim())} /></label>
             <div className="sm:col-span-2">
@@ -122,12 +123,40 @@ export function AdminSettings() {
               <div className="space-y-2">
                 {settings.first_deposit_bonus_tiers.map((tier, index) => (
                   <div className="grid gap-2 sm:grid-cols-[1fr_1fr_auto]" key={index}>
-                    <label className="field-label">Threshold (₹)<input className={input} type="number" min="0" max="10000000" step="1" value={tier.minimum} onChange={event => update('first_deposit_bonus_tiers', settings.first_deposit_bonus_tiers.map((item, i) => i === index ? { ...item, minimum: Number(event.target.value) } : item))} /></label>
+                    <label className="field-label">Threshold (₹)<input className={input} type="number" min="1" max="10000000" step="1" value={tier.minimum} onChange={event => update('first_deposit_bonus_tiers', settings.first_deposit_bonus_tiers.map((item, i) => i === index ? { ...item, minimum: Number(event.target.value) } : item))} /></label>
                     <label className="field-label">Bonus (₹)<input className={input} type="number" min="0" max="10000000" step="0.01" value={tier.bonus} onChange={event => update('first_deposit_bonus_tiers', settings.first_deposit_bonus_tiers.map((item, i) => i === index ? { ...item, bonus: Number(event.target.value) } : item))} /></label>
                     <Button type="button" size="icon" variant="ghost" aria-label={`Remove first deposit threshold ${index + 1}`} disabled={settings.first_deposit_bonus_tiers.length === 1} onClick={() => update('first_deposit_bonus_tiers', settings.first_deposit_bonus_tiers.filter((_, i) => i !== index))}><Trash2 size={16} /></Button>
                   </div>
                 ))}
               </div>
+            </div>
+            <div className="sm:col-span-2">
+              <div className="mb-2 flex items-center justify-between gap-2">
+                <span className="field-label">Second approved INR deposit bonus thresholds</span>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  disabled={settings.second_deposit_bonus_tiers.length >= 20
+                    || Math.max(...settings.second_deposit_bonus_tiers.map(tier => tier.minimum)) > 9_999_500}
+                  onClick={() => {
+                    const minimum = Math.max(...settings.second_deposit_bonus_tiers.map(tier => tier.minimum)) + 500
+                    update('second_deposit_bonus_tiers', [...settings.second_deposit_bonus_tiers, { minimum, bonus: 0 }])
+                  }}
+                >
+                  <Plus size={16} /> Add threshold
+                </Button>
+              </div>
+              <div className="mt-2 space-y-2">
+                {settings.second_deposit_bonus_tiers.map((tier, index) => (
+                  <div className="grid gap-2 sm:grid-cols-[1fr_1fr_auto]" key={index}>
+                    <label className="field-label">Threshold (₹)<input className={input} type="number" min="1" max="10000000" step="1" value={tier.minimum} onChange={event => update('second_deposit_bonus_tiers', settings.second_deposit_bonus_tiers.map((item, i) => i === index ? { ...item, minimum: Number(event.target.value) } : item))} /></label>
+                    <label className="field-label">Bonus (₹)<input className={input} type="number" min="0" max="10000000" step="0.01" value={tier.bonus} onChange={event => update('second_deposit_bonus_tiers', settings.second_deposit_bonus_tiers.map((item, i) => i === index ? { ...item, bonus: Number(event.target.value) } : item))} /></label>
+                    <Button type="button" size="icon" variant="ghost" aria-label={`Remove second deposit threshold ${index + 1}`} disabled={settings.second_deposit_bonus_tiers.length === 1} onClick={() => update('second_deposit_bonus_tiers', settings.second_deposit_bonus_tiers.filter((_, i) => i !== index))}><Trash2 size={16} /></Button>
+                  </div>
+                ))}
+              </div>
+              <p className="mt-2 text-xs text-muted-foreground">The highest threshold reached applies to the user's second approved INR deposit. USDT deposits do not count toward these tiers.</p>
             </div>
           </div>
         </section>

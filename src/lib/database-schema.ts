@@ -323,6 +323,7 @@ export type Database = {
           first_deposit_bonus_tiers: NonNullable<Json>
           first_deposit_minimum: number
           id: boolean
+          inr_bonus_rate: number
           inr_deposits_enabled: boolean
           inr_max_deposit: number
           inr_min_deposit: number
@@ -332,6 +333,7 @@ export type Database = {
           referral_reward: number
           referral_starts_at: string | null
           support_contact: string
+          second_deposit_bonus_tiers: NonNullable<Json>
           updated_at: string
           updated_by: string | null
           usdt_bsc20_address: string
@@ -350,6 +352,7 @@ export type Database = {
           first_deposit_bonus_tiers?: NonNullable<Json>
           first_deposit_minimum?: number
           id?: boolean
+          inr_bonus_rate?: number
           inr_deposits_enabled?: boolean
           inr_max_deposit?: number
           inr_min_deposit?: number
@@ -359,6 +362,7 @@ export type Database = {
           referral_reward?: number
           referral_starts_at?: string | null
           support_contact?: string
+          second_deposit_bonus_tiers?: NonNullable<Json>
           updated_at?: string
           updated_by?: string | null
           usdt_bsc20_address?: string
@@ -376,6 +380,7 @@ export type Database = {
           first_deposit_bonus_tiers?: NonNullable<Json>
           first_deposit_minimum?: number
           id?: boolean
+          inr_bonus_rate?: number
           inr_deposits_enabled?: boolean
           inr_max_deposit?: number
           inr_min_deposit?: number
@@ -385,6 +390,7 @@ export type Database = {
           referral_reward?: number
           referral_starts_at?: string | null
           support_contact?: string
+          second_deposit_bonus_tiers?: NonNullable<Json>
           updated_at?: string
           updated_by?: string | null
           usdt_bsc20_address?: string

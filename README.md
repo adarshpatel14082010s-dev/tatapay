@@ -58,3 +58,10 @@ For a new, empty TataPay database, run `TATAPAY_DATABASE_SETUP.sql` once.
 For an existing database whose app settings RPC returns invalid settings, run
 `TATAPAY_SETTINGS_FIX.sql` to add the first-deposit bonus tier expected by the
 app. Do not run the full setup script on an already initialized database.
+
+To configure the current INR offer on an existing TataPay database, run
+`supabase/migrations/20261225160000_tatapay_inr_deposit_offers.sql` once in that
+project's SQL Editor, then publish the matching frontend. It sets INR/UPI
+deposits to ₹300–₹25,000 with 6% cashback and separate first/second approved
+deposit bonus tiers. USDT rates and limits are unchanged. Tier bonuses are
+credited only by the server after payment verification and approval.

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useWallet } from '@/hooks/use-wallet'
 import { usePlatformSettings } from '@/hooks/use-platform-settings'
+import { defaultPlatformSettings } from '@/lib/platform-settings'
 import { Link } from '@tanstack/react-router'
 import { ArrowLeft, ChevronRight, Copy, Upload, Sparkles, AlertTriangle, RefreshCw, Loader2 } from 'lucide-react'
 import { supabase } from '@/lib/db'
@@ -67,11 +68,12 @@ export function DepositPage() {
   const refreshTimer = useRef<number | null>(null)
   const { userId, deposits, balance, reward, pendingDeposits: pending, loading, error, refresh: load } = useWallet()
   const { settings, loading: settingsLoading, error: settingsError } = usePlatformSettings()
-  const minDeposit = settings?.inr_min_deposit ?? 100
-  const maxDeposit = settings?.inr_max_deposit ?? 10000
+  const minDeposit = settings?.inr_min_deposit ?? defaultPlatformSettings.inr_min_deposit
+  const maxDeposit = settings?.inr_max_deposit ?? defaultPlatformSettings.inr_max_deposit
   const ranges = useMemo(() => buildRanges(minDeposit, maxDeposit), [minDeposit, maxDeposit])
-  const bonusRate = settings?.bonus_rate ?? 0.042
-  const firstDepositBonusTiers = settings?.first_deposit_bonus_tiers ?? [{ minimum: 500, bonus: 200 }]
+  const bonusRate = settings?.inr_bonus_rate ?? 0.06
+  const firstDepositBonusTiers = settings?.first_deposit_bonus_tiers ?? defaultPlatformSettings.first_deposit_bonus_tiers
+  const secondDepositBonusTiers = settings?.second_deposit_bonus_tiers ?? defaultPlatformSettings.second_deposit_bonus_tiers
   const depositsEnabled = !!settings?.inr_deposits_enabled
   const refreshOrders = useCallback(() => {
     setRefreshingOrders(true)
@@ -111,7 +113,12 @@ export function DepositPage() {
         <div className="rounded-xl bg-background/15 border border-background/25 p-3 text-center"><span className="text-xs opacity-80 block text-left">Pending</span><strong>{inr(pending)}</strong></div>
       </div>
     </section>
-    <p className="mt-3 rounded-xl border border-primary/30 bg-primary/10 text-primary text-center text-sm py-2 px-2 flex items-center justify-center gap-1"><Sparkles size={15} /> {(bonusRate * 100).toLocaleString('en-IN')}% extra on every deposit · First deposit bonus: {firstDepositBonusTiers.slice().sort((a, b) => a.minimum - b.minimum).map(tier => `₹${tier.minimum.toLocaleString('en-IN')}+ → ₹${tier.bonus.toLocaleString('en-IN')}`).join(' · ')}</p>
+    <section className="mt-3 space-y-2 rounded-xl border border-primary/30 bg-primary/10 p-3 text-center text-sm text-primary">
+      <p className="flex items-center justify-center gap-1"><Sparkles size={15} /> {(bonusRate * 100).toLocaleString('en-IN')}% cashback on every INR deposit</p>
+      <p><strong>1st approved INR deposit bonus:</strong> {firstDepositBonusTiers.slice().sort((a, b) => a.minimum - b.minimum).map(tier => `₹${tier.minimum.toLocaleString('en-IN')}+ → ₹${tier.bonus.toLocaleString('en-IN')}`).join(' · ')}</p>
+      <p><strong>2nd approved INR deposit bonus:</strong> {secondDepositBonusTiers.slice().sort((a, b) => a.minimum - b.minimum).map(tier => `₹${tier.minimum.toLocaleString('en-IN')}+ → ₹${tier.bonus.toLocaleString('en-IN')}`).join(' · ')}</p>
+      <p className="text-xs">Cashback and tier bonuses are credited only after payment is verified and approved.</p>
+    </section>
     <UsdtEntryCard />
     <p className="text-center text-primary text-sm my-3 flex items-start justify-center gap-1"><AlertTriangle size={15} className="mt-0.5 shrink-0" /> UPI payments supported. Please use Freecharge, Mobikwik, Paytm or MoneyView for payment.</p>
 
@@ -131,7 +138,7 @@ export function DepositPage() {
         <div>
           <p className="text-primary font-bold text-xl">INR</p>
           <p className="text-sm text-muted-foreground">Amount: <span className="text-primary font-semibold">₹ {a}</span></p>
-          <p className="text-sm">Income: <span className="text-destructive font-semibold">+{(a * bonusRate).toFixed(2)}</span></p>
+          <p className="text-sm">{(bonusRate * 100).toLocaleString('en-IN')}% cashback: <span className="text-destructive font-semibold">+{(a * bonusRate).toFixed(2)}</span></p>
         </div>
         <Button className="rounded-full" disabled={refreshingOrders || settingsLoading || !!settingsError || !depositsEnabled} onClick={() => setSelected(a)}>Claim</Button>
       </div>)}
