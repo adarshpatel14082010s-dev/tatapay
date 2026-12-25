@@ -146,7 +146,7 @@ export function AdminPanel() {
       <header className="admin-header"><div className="flex items-center gap-3"><Button variant="ghost" size="icon" aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'} onClick={() => setCollapsed(!collapsed)}>{collapsed ? <PanelLeftOpen/> : <PanelLeftClose/>}</Button><span className="font-semibold text-sm">Admin control panel</span></div><span className="admin-preview"><ShieldCheck size={14}/>Preview</span></header>
       <main className="admin-main">
         {notificationError && <p className="mb-3 text-sm text-destructive" role="status">{notificationError}</p>}
-        <div className="admin-page-heading"><div><p className="eyebrow">MINTPAY / ADMIN</p><h1 className="page-title">{section}</h1></div><span className="text-xs text-muted-foreground">INR · ₹</span></div>
+        <div className="admin-page-heading"><div><p className="eyebrow">TATAPAY / ADMIN</p><h1 className="page-title">{section}</h1></div><span className="text-xs text-muted-foreground">INR · ₹</span></div>
         {section === 'Platform settings' ? <AdminSettings /> : section === 'Local admins' ? <AdminLocalAdmins /> : section === 'User management' ? <><AdminUsers /><AdminWalletCredits /></> : section === 'Overview' ? <>
           <AdminOverviewMetrics />
           <AdminDailyDeposits />

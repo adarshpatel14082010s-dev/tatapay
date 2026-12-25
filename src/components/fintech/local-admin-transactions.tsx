@@ -161,7 +161,7 @@ export function LocalAdminTransactions() {
       <main className="admin-main mx-auto max-w-6xl">
         <div className="admin-page-heading">
           <div>
-            <p className="eyebrow">MINTPAY / LOCAL ADMIN</p>
+            <p className="eyebrow">TATAPAY / LOCAL ADMIN</p>
             <h1 className="page-title">Transactions</h1>
           </div>
           <Link to="/my" className="admin-return">

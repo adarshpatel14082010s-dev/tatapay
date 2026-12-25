@@ -4,7 +4,7 @@ this type of interfqace
 
 This project was built with [Lovable](https://lovable.dev).
 
-**Live app**: https://mint-pay-app.lovable.app
+**Live app**: Configure the TataPay Lovable deployment URL after publishing.
 
 ## Build with Lovable
 
