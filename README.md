@@ -27,10 +27,9 @@ npm run dev
 
 ## Android app download
 
-The website shows an APK-required screen outside the Android app. Set
-`VITE_ANDROID_APK_URL` to the public HTTPS download URL of a freshly rebuilt
-TataPay APK in the frontend deployment environment. Do not reuse or rename a
-MintPay APK; its package name, signature, manifest and app identity remain MintPay.
+The website shows an APK-required screen outside the Android app and links to
+the current TataPay APK hosted by Expo. Set `VITE_ANDROID_APK_URL` to override
+the download URL for a later APK release.
 
 ## USDT deposit settings
 
