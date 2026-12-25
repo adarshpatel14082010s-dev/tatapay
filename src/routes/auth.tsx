@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog'
 import { supabase } from '@/lib/db'
 import { AuthHelp } from '@/components/auth-help'
-import logo from '@/assets/tatapay-logo.png'
+import logo from '@/assets/tatapay-logo.svg'
 
 export const Route = createFileRoute('/auth')({
   head: () => ({

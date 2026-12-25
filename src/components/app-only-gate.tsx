@@ -9,7 +9,7 @@
   UsersRound,
   WalletCards,
 } from "lucide-react";
-import logo from "@/assets/tatapay-logo.png";
+import logo from "@/assets/tatapay-logo.svg";
 import rewardsWallet from "@/assets/rewards-wallet.png";
 import { getAndroidApkDownloadUrl } from "@/lib/native-app";
 

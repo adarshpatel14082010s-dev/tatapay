@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog'
 import type { ReactNode } from 'react'
-import logo from '@/assets/tatapay-logo.png'
+import logo from '@/assets/tatapay-logo.svg'
 
 export function AppShell({ children }: { children: ReactNode }) {
  const [notificationsOpen, setNotificationsOpen] = useState(false)

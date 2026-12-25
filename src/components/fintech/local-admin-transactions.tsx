@@ -4,7 +4,7 @@ import { ArrowLeft, Check, Image as ImageIcon, ShieldCheck, X } from "lucide-rea
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { supabase } from "@/lib/db";
-import logo from "@/assets/tatapay-logo.png";
+import logo from "@/assets/tatapay-logo.svg";
 
 const pageSize = 25;
 
