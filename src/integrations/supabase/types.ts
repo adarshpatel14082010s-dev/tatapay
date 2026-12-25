@@ -663,31 +663,6 @@ export type Database = {
         Args: { _user_id: string }
         Returns: undefined
       }
-      admin_add_local_admin: {
-        Args: { _user_id: string }
-        Returns: string
-      }
-      admin_find_local_admin_candidates: {
-        Args: { _search: string }
-        Returns: {
-          phone: string | null
-          unique_id: string
-          user_id: string
-        }[]
-      }
-      admin_list_local_admins: {
-        Args: Record<PropertyKey, never>
-        Returns: {
-          granted_at: string
-          phone: string | null
-          unique_id: string
-          user_id: string
-        }[]
-      }
-      admin_revoke_local_admin: {
-        Args: { _user_id: string }
-        Returns: undefined
-      }
       admin_get_daily_approved_deposits: {
         Args: { _days: number }
         Returns: {
@@ -735,22 +710,6 @@ export type Database = {
           payment_method: string | null
           proof_path: string | null
           reference: string | null
-          status: string
-          transaction_id: string
-          transaction_type: string
-        }[]
-      }
-      local_admin_has_access: {
-        Args: Record<PropertyKey, never>
-        Returns: boolean
-      }
-      local_admin_list_transactions: {
-        Args: { _limit: number; _offset: number }
-        Returns: {
-          amount: number
-          counterparty_id: string | null
-          created_at: string
-          customer_id: string
           status: string
           transaction_id: string
           transaction_type: string
