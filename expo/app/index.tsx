@@ -7,7 +7,7 @@ import type { WebViewNavigation } from "react-native-webview";
 export default function HomeScreen() {
   const webViewRef = useRef<WebView>(null);
   const [loading, setLoading] = useState(true);
-  const fallbackUrl = "https://mintpay-transit-hop.lovable.app";
+  const fallbackUrl = "https://mintpay-transit-hop.lovable.app/auth";
   const appUrl =
     Constants.expoConfig?.extra?.tatapayUrl?.toString().replace(/\/+$/, "") ?? fallbackUrl;
 

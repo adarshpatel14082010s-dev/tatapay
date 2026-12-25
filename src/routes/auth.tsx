@@ -1,5 +1,5 @@
 ﻿import { createFileRoute, useNavigate, Link } from '@tanstack/react-router'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { UserRound, Lock, CheckCircle2, Circle } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog'
@@ -35,6 +35,18 @@ function AuthPage() {
   const [privacy, setPrivacy] = useState(false)
 
   const validPhone = /^[6-9]\d{9}$/.test(phone)
+
+  useEffect(() => {
+    let active = true
+    void supabase.auth.getSession().then(({ data, error }) => {
+      if (error) {
+        console.error('Could not restore the existing sign-in session.', error)
+        return
+      }
+      if (active && data.session) navigate({ to: '/' })
+    })
+    return () => { active = false }
+  }, [navigate])
 
   async function login(e: React.FormEvent) {
     e.preventDefault(); setError('')
