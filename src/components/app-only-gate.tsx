@@ -44,7 +44,7 @@ export function AppOnlyGate() {
   const configuredApkUrl = import.meta.env["VITE_ANDROID_APK_URL"];
   const apkDownloadUrl = configuredApkUrl
     ? getAndroidApkDownloadUrl(configuredApkUrl)
-    : "https://expo.dev/artifacts/eas/i6NP4H5Tv2H-3gUoB8vMZyPVch2GZM7md4zqikcbtcM.apk";
+    : "https://expo.dev/artifacts/eas/4qRNNTshbv0QQiEiDuzFgLoRgmonI4QRVt13xEe0mqE.apk";
 
   return (
     <main className="min-h-screen overflow-hidden bg-[#f3f6fc] pb-24 text-[#142d58]">

@@ -6,6 +6,7 @@ import type { WebViewNavigation } from "react-native-webview";
 
 export default function HomeScreen() {
   const webViewRef = useRef<WebView>(null);
+  const initialLoadComplete = useRef(false);
   const [loading, setLoading] = useState(true);
   const fallbackUrl = "https://mintpay-transit-hop.lovable.app/auth";
   const appUrl =
@@ -22,8 +23,21 @@ export default function HomeScreen() {
         domStorageEnabled
         mediaPlaybackRequiresUserAction={false}
         allowsInlineMediaPlayback
-        onLoadStart={() => setLoading(true)}
-        onLoadEnd={() => setLoading(false)}
+        onLoadStart={() => {
+          if (!initialLoadComplete.current) setLoading(true);
+        }}
+        onLoadEnd={() => {
+          initialLoadComplete.current = true;
+          setLoading(false);
+        }}
+        onError={() => {
+          initialLoadComplete.current = true;
+          setLoading(false);
+        }}
+        onHttpError={() => {
+          initialLoadComplete.current = true;
+          setLoading(false);
+        }}
         onShouldStartLoadWithRequest={(request: WebViewNavigation) =>
           /^https:\/\//.test(request.url)
         }
