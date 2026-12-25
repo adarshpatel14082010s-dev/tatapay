@@ -1,8 +1,9 @@
 ﻿import { useEffect, useState } from 'react'
-import { Check, Plus, Save, Trash2 } from 'lucide-react'
+import { Check, Plus, Save, Sparkles, Trash2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { supabase } from '@/lib/db'
 import { defaultPlatformSettings, platformSettingsSchema, type PlatformSettings } from '@/lib/platform-settings'
+import { generateAnnouncementPoster } from '@/lib/announcement-poster.functions'
 
 const localDateTime = (value: string | null | undefined) => {
   if (!value) return ''
@@ -16,6 +17,9 @@ export function AdminSettings() {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [saved, setSaved] = useState('')
+  const [posterGenerating, setPosterGenerating] = useState(false)
+  const [posterError, setPosterError] = useState('')
+  const [savedPosterPath, setSavedPosterPath] = useState<string | null>(null)
   const [audit, setAudit] = useState<{ id: number; action: string; created_at: string }[]>([])
 
   async function load() {
@@ -41,6 +45,7 @@ export function AdminSettings() {
       setError('Settings loaded, but the audit log could not be loaded.')
     }
     setSettings(parsed.data)
+    setSavedPosterPath(parsed.data.announcement_image_path ?? null)
     setAudit((auditRows ?? []).map(row => ({ id: row.id, action: row.action, created_at: row.created_at })))
     setLoading(false)
   }
@@ -48,7 +53,13 @@ export function AdminSettings() {
   useEffect(() => { void load() }, [])
 
   function update<K extends keyof PlatformSettings>(key: K, value: PlatformSettings[K]) {
-    setSettings(current => ({ ...current, [key]: value }))
+    setSettings(current => {
+      const next = { ...current, [key]: value }
+      if ((key === 'announcement_title' || key === 'announcement_body') && current.announcement_image_path) {
+        next.announcement_image_path = null
+      }
+      return next
+    })
     setSaved('')
   }
 
@@ -57,7 +68,12 @@ export function AdminSettings() {
     setBusy(true)
     setError('')
     setSaved('')
-    const { referral_active: _referralActive, updated_at: _updatedAt, ...payload } = settings
+    const {
+      referral_active: _referralActive,
+      updated_at: _updatedAt,
+      announcement_image_path: posterPath,
+      ...payload
+    } = settings
     const { error: saveError } = await supabase.rpc('update_admin_app_settings', {
       _settings: {
         ...payload,
@@ -65,11 +81,25 @@ export function AdminSettings() {
         referral_ends_at: settings.referral_ends_at || '',
       },
     })
-    setBusy(false)
     if (saveError) {
+      setBusy(false)
       setError(saveError.message)
       return
     }
+    const normalizedPosterPath = posterPath ?? null
+    if (normalizedPosterPath !== savedPosterPath) {
+      const { error: posterSaveError } = await supabase.rpc('update_admin_announcement_image', {
+        _image_path: normalizedPosterPath,
+      })
+      if (posterSaveError) {
+        setBusy(false)
+        setError(`Settings were saved, but the announcement poster was not: ${posterSaveError.message}`)
+        await load()
+        return
+      }
+      setSavedPosterPath(normalizedPosterPath)
+    }
+    setBusy(false)
     try {
       window.localStorage.removeItem('tatapay.usdt-rate.v1')
     } catch {
@@ -78,6 +108,30 @@ export function AdminSettings() {
     setSaved('Settings saved. Changes are enforced by the server.')
     await load()
   }
+
+  async function generatePoster() {
+    setPosterError('')
+    setSaved('')
+    setPosterGenerating(true)
+    try {
+      const result = await generateAnnouncementPoster({
+        data: {
+          title: settings.announcement_title,
+          body: settings.announcement_body,
+        },
+      })
+      update('announcement_image_path', result.path)
+    } catch (cause) {
+      console.error('Could not generate an announcement poster.', cause)
+      setPosterError(cause instanceof Error ? cause.message : 'Could not generate the announcement poster.')
+    } finally {
+      setPosterGenerating(false)
+    }
+  }
+
+  const posterPreviewUrl = settings.announcement_image_path
+    ? supabase.storage.from('announcement-posters').getPublicUrl(settings.announcement_image_path).data.publicUrl
+    : null
 
   const input = 'form-input'
   if (loading) return <p className="text-sm text-muted-foreground">Loading secure settings…</p>
@@ -182,8 +236,22 @@ export function AdminSettings() {
         <section className="rounded-xl border bg-card p-4">
           <h2 className="mb-4 font-semibold">Announcement and support</h2>
           <label className="mb-3 flex items-center gap-2 text-sm"><input type="checkbox" checked={settings.announcement_active} onChange={event => update('announcement_active', event.target.checked)} /> Show customer announcement</label>
-          <label className="field-label">Announcement title<input className={input} maxLength={120} value={settings.announcement_title} onChange={event => update('announcement_title', event.target.value)} /></label>
-          <label className="field-label mt-3">Announcement message<textarea className={input} maxLength={2000} rows={3} value={settings.announcement_body} onChange={event => update('announcement_body', event.target.value)} /></label>
+          <label className="field-label">Announcement title<input className={input} maxLength={120} value={settings.announcement_title} onChange={event => update('announcement_title', event.target.value)} disabled={posterGenerating} /></label>
+          <label className="field-label mt-3">Announcement message<textarea className={input} maxLength={2000} rows={3} value={settings.announcement_body} onChange={event => update('announcement_body', event.target.value)} disabled={posterGenerating} /></label>
+          <div className="mt-4 space-y-3 rounded-lg border p-3">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 className="text-sm font-semibold">AI announcement poster</h3>
+                <p className="mt-1 text-xs text-muted-foreground">Generate from the title and message above. Each click sends them to Gemini and uses API quota.</p>
+              </div>
+              <Button type="button" variant="outline" onClick={() => void generatePoster()} disabled={posterGenerating || busy || (!settings.announcement_title.trim() && !settings.announcement_body.trim())}>
+                <Sparkles size={16} /> {posterGenerating ? 'Generating…' : 'Generate with Gemini'}
+              </Button>
+            </div>
+            {posterError && <p className="text-sm text-destructive" role="alert">{posterError}</p>}
+            {posterPreviewUrl && <img src={posterPreviewUrl} alt="Generated announcement poster preview" className="mx-auto max-h-80 w-full rounded-lg border object-contain" />}
+            {settings.announcement_image_path !== savedPosterPath && settings.announcement_image_path && <p className="text-xs text-muted-foreground">Poster preview is not published yet. Save platform settings to publish it.</p>}
+          </div>
           <label className="field-label mt-3">Support contact or instructions<textarea className={input} maxLength={200} rows={2} value={settings.support_contact} onChange={event => update('support_contact', event.target.value)} /></label>
         </section>
 
@@ -204,7 +272,7 @@ export function AdminSettings() {
 
         {error && <p className="text-sm text-destructive" role="alert">{error}</p>}
         {saved && <p className="text-sm text-primary" role="status">{saved}</p>}
-        <Button type="submit" disabled={busy} className="w-full">{busy ? 'Saving…' : <><Save size={16} /> Save platform settings <Check size={16} /></>}</Button>
+        <Button type="submit" disabled={busy || posterGenerating} className="w-full">{busy ? 'Saving…' : <><Save size={16} /> Save platform settings <Check size={16} /></>}</Button>
       </form>
 
       <section className="rounded-xl border bg-card p-4">

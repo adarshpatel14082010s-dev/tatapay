@@ -37,6 +37,7 @@ export const platformSettingsSchema = z.object({
   announcement_active: z.boolean(),
   announcement_title: z.string(),
   announcement_body: z.string(),
+  announcement_image_path: z.string().nullable().default(null),
   support_contact: z.string(),
   faqs: z.array(faqSchema),
   updated_at: z.string().optional(),
@@ -87,6 +88,7 @@ export const defaultPlatformSettings: PlatformSettings = {
   announcement_active: false,
   announcement_title: '',
   announcement_body: '',
+  announcement_image_path: null,
   support_contact: '',
   faqs: [],
 }

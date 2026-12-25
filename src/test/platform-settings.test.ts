@@ -42,4 +42,11 @@ describe('platform settings first-deposit bonus tiers', () => {
     expect(defaultPlatformSettings.first_deposit_bonus_tiers[0]).toEqual({ minimum: 1000, bonus: 300 })
     expect(defaultPlatformSettings.second_deposit_bonus_tiers[0]).toEqual({ minimum: 1000, bonus: 500 })
   })
+
+  it('accepts public settings responses from databases without an announcement poster column', () => {
+    const { announcement_image_path: _posterPath, ...settingsWithoutPoster } = defaultPlatformSettings
+    const result = platformSettingsSchema.parse(settingsWithoutPoster)
+
+    expect(result.announcement_image_path).toBeNull()
+  })
 })

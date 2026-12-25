@@ -317,6 +317,7 @@ export type Database = {
         Row: {
           announcement_active: boolean
           announcement_body: string
+          announcement_image_path: string | null
           announcement_title: string
           faqs: NonNullable<Json>
           first_deposit_bonus: number
@@ -346,6 +347,7 @@ export type Database = {
         Insert: {
           announcement_active?: boolean
           announcement_body?: string
+          announcement_image_path?: string | null
           announcement_title?: string
           faqs?: NonNullable<Json>
           first_deposit_bonus?: number
@@ -374,6 +376,7 @@ export type Database = {
         Update: {
           announcement_active?: boolean
           announcement_body?: string
+          announcement_image_path?: string | null
           announcement_title?: string
           faqs?: NonNullable<Json>
           first_deposit_bonus?: number
@@ -846,6 +849,10 @@ export type Database = {
       }
       update_admin_app_settings: {
         Args: { _settings: Json }
+        Returns: undefined
+      }
+      update_admin_announcement_image: {
+        Args: { _image_path: string | null }
         Returns: undefined
       }
     }
