@@ -1,12 +1,14 @@
-# MintPay Transit
+﻿# TataPay App
 
-Build me an iPhone and Android app for like mintpay bus first only make a blank page and 1st make a apk
+this type of interfqace
 
 This project was built with [Lovable](https://lovable.dev).
 
+**Live app**: https://mint-pay-app.lovable.app
+
 ## Build with Lovable
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/09534dd8-183c-45dc-b1bf-bf350c76a67f).
+Continue developing this project in the [Lovable editor](https://lovable.dev/projects/25670b0e-c6b6-4972-8b3f-277bef8bc60e).
 
 - **Ship faster**: describe what you want to build and Lovable handles the code.
 - **Stay in sync**: every change made in Lovable is committed straight to this repository.
@@ -22,3 +24,31 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+## Android app download
+
+The website shows an APK-required screen outside the Android app. The download
+button serves `public/downloads/TataPay_v1.0.0.apk` by default. To use a
+different APK hosted elsewhere, set `VITE_ANDROID_APK_URL` to its public HTTPS
+download URL in the frontend deployment environment.
+
+## USDT deposit settings
+
+The USDT limits, INR conversion rate, and bonus rate are stored in the
+`public.usdt_deposit_settings` database row. The USDT screen and the
+`create_usdt_order` RPC both read that row, so deploy the database migration
+before deploying the frontend:
+
+```sh
+supabase link
+supabase db push
+```
+
+The equivalent Drizzle migration is in `drizzle/migrations`; use
+`npx drizzle-kit migrate` when deploying through the configured Drizzle
+connection instead.
+
+INR deposit orders allow up to three unpaid active orders per user. Cancelling
+three INR orders within one hour blocks new INR orders for one hour after the
+latest cancellation. USDT orders expire 15 minutes after creation; deploy the
+Supabase migration before deploying the frontend.
