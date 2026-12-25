@@ -8,6 +8,25 @@ import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/compone
 import { EmptyState, ArrowLink } from './shell'
 import rewardsWallet from '@/assets/rewards-wallet.png'
 
+const ANNOUNCEMENT_SESSION_KEY = 'tatapay.dismissed-announcement'
+
+function getDismissedAnnouncement() {
+ try {
+  return typeof window === 'undefined' ? null : window.sessionStorage.getItem(ANNOUNCEMENT_SESSION_KEY)
+ } catch (error) {
+  console.error('Could not read announcement dismissal state.', error)
+  return null
+ }
+}
+
+function saveDismissedAnnouncement(announcementKey: string) {
+ try {
+  window.sessionStorage.setItem(ANNOUNCEMENT_SESSION_KEY, announcementKey)
+ } catch (error) {
+  console.error('Could not save announcement dismissal state.', error)
+ }
+}
+
 export function HomePage() {
  const [detail, setDetail] = useState<string|null>(null)
  const [announcementOpen, setAnnouncementOpen] = useState(false)
@@ -21,6 +40,11 @@ export function HomePage() {
    setDismissedAnnouncement(null)
    return
   }
+  if (getDismissedAnnouncement() === announcementKey) {
+   setDismissedAnnouncement(announcementKey)
+   setAnnouncementOpen(false)
+   return
+  }
   if (announcementKey !== dismissedAnnouncement) setAnnouncementOpen(true)
  }, [settings?.announcement_active, announcementKey, dismissedAnnouncement])
  const fmt = (n:number)=>n.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})
@@ -32,7 +56,7 @@ export function HomePage() {
  <div className="quick-actions"><Link to="/usdt" className="quick-action"><Coins/><span>USDT<small>Digital payments</small></span></Link><Link to="/tasks" className="quick-action"><ListTodo/><span>Task<small>Your daily activities</small></span></Link><Link to="/refer" className="quick-action"><Gift/><span>Refer<small>₹50 first, then 1%</small></span></Link><Link to="/payment" className="quick-action"><ArrowDownLeft/><span>Deposit<small>Add money</small></span></Link><Link to="/withdraw" className="quick-action"><ArrowUpRight/><span>Withdraw<small>Cash out</small></span></Link></div>
  <section className="rewards-banner"><div><div className="reward-eyebrow">A LITTLE EXTRA, JUST FOR YOU</div><h2>New rewards await.</h2><p>Your next chapter starts with your first deposit.</p><Link to="/payment" className="rewards-link">Make a deposit<ArrowUpRight size={13}/></Link><Link to="/refer" className="rewards-link ml-4">Refer &amp; earn ₹50 first, then 1%<ArrowUpRight size={13}/></Link></div><img src={rewardsWallet} alt="TataPay wallet with a golden coin" width={816} height={816} loading="lazy"/></section>
  <div className="lower-layout"><section><div className="section-heading"><h2>Recent transactions</h2><ArrowLink to="/transactions">See all</ArrowLink></div><div className="transaction-box">{recent.length===0 ? <EmptyState title="No transactions yet" subtitle="Your deposits and withdrawals will appear here."/> : <div className="p-3 space-y-2">{recent.map(item=><div key={`${item.kind}-${item.id}`} className="flex justify-between text-sm border-b border-border pb-2"><div><strong>{item.kind==='credit' ? 'Wallet credit · ' : item.kind==='withdrawal' ? 'Withdrawal · ' : ''}₹ {fmt(item.amount)}</strong>{item.kind==='deposit' && item.status==='approved' && <span className="text-primary"> +₹ {fmt(item.bonus ?? 0)}</span>}<p className="text-xs text-muted-foreground">{new Date(item.created_at).toLocaleString('en-IN')}</p></div><span className="capitalize text-xs font-semibold">{item.status}</span></div>)}</div>}<div className="text-center pb-5"><Link to="/payment" className="text-primary text-xs font-semibold">Make your first deposit <span aria-hidden="true">→</span></Link></div></div></section><section><div className="section-heading"><h2>Deposit options</h2><span className="text-xs text-muted-foreground">Choose your way</span></div><div className="deposit-options">{[{name:'Bank transfer',icon:Landmark,tone:'blue'},{name:'UPI payment',icon:Smartphone,tone:''},{name:'USDT',icon:Coins,tone:'yellow'}].map(m=><Link to="/payment" key={m.name} className="deposit-option"><span className={`icon-tile ${m.tone}`}><m.icon size={18}/></span>{m.name}<ChevronRight/></Link>)}</div></section></div>
- <Dialog open={announcementOpen} onOpenChange={open=>{setAnnouncementOpen(open);if(!open)setDismissedAnnouncement(announcementKey)}}><DialogContent className="max-h-[85dvh] overflow-y-auto"><DialogTitle className="pr-7 text-xl text-primary">{settings?.announcement_title || 'Announcement'}</DialogTitle><DialogDescription className="whitespace-pre-wrap text-foreground">{settings?.announcement_body}</DialogDescription><Button className="w-full" onClick={()=>setAnnouncementOpen(false)}>Got it</Button></DialogContent></Dialog>
+ <Dialog open={announcementOpen} onOpenChange={open=>{setAnnouncementOpen(open);if(!open){saveDismissedAnnouncement(announcementKey);setDismissedAnnouncement(announcementKey)}}}><DialogContent className="max-h-[85dvh] overflow-y-auto"><DialogTitle className="pr-7 text-xl text-primary">{settings?.announcement_title || 'Announcement'}</DialogTitle><DialogDescription className="whitespace-pre-wrap text-foreground">{settings?.announcement_body}</DialogDescription><Button className="w-full" onClick={()=>setAnnouncementOpen(false)}>Got it</Button></DialogContent></Dialog>
  <Dialog open={detail!==null} onOpenChange={open=>{if(!open)setDetail(null)}}><DialogContent><DialogTitle>My activity</DialogTitle><DialogDescription>{detail}</DialogDescription></DialogContent></Dialog>
  </>
 }

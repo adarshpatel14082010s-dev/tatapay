@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import { ArrowDownLeft, CircleAlert, Clock3, Landmark, Smartphone } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { Skeleton } from '@/components/ui/skeleton'
 import { supabase } from '@/lib/db'
 import { usePlatformSettings } from '@/hooks/use-platform-settings'
 import { useWallet } from '@/hooks/use-wallet'
@@ -11,6 +12,7 @@ import {
   MIN_WITHDRAWAL_AMOUNT,
 } from '@/lib/withdrawal'
 import { PageHeading } from './shell'
+import { TransactionListSkeleton } from './data-skeletons'
 
 type Method = 'UPI' | 'Bank transfer'
 
@@ -106,10 +108,10 @@ export function WithdrawPage() {
 
       <section className="balance-card">
         <div className="balance-label"><ArrowDownLeft size={17} /> Available to withdraw</div>
-        <div className="balance-number"><span>₹</span>{wallet.loading ? '…' : available.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
+        <div className="balance-number"><span>₹</span>{wallet.loading ? <Skeleton className="inline-block h-9 w-36 align-middle bg-white/20" aria-label="Loading available balance" /> : available.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
         <div className="balance-bottom">
           <span>Minimum {inr(minimum)}</span>
-          <span>Reserved {wallet.loading ? '…' : inr(wallet.reserved)}</span>
+          <span>Reserved {wallet.loading ? <Skeleton className="inline-block h-4 w-16 align-middle bg-white/20" aria-label="Loading reserved balance" /> : inr(wallet.reserved)}</span>
         </div>
       </section>
 
@@ -168,7 +170,9 @@ export function WithdrawPage() {
 
       <section className="mt-6">
         <div className="section-heading"><h2>Pending requests</h2><span className="flex items-center gap-1 text-xs text-muted-foreground"><Clock3 size={14} /> {pendingRequests.length}</span></div>
-        {pendingRequests.length === 0 ? (
+        {wallet.loading ? (
+          <div className="transaction-box"><TransactionListSkeleton rows={2} /></div>
+        ) : pendingRequests.length === 0 ? (
           <div className="transaction-box p-4 text-sm text-muted-foreground">No pending withdrawal requests.</div>
         ) : (
           <div className="space-y-2">

@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button'
 import { AppShell } from '@/components/fintech/shell'
 import { supabase } from '@/lib/db'
 import { usePlatformSettings } from '@/hooks/use-platform-settings'
+import { TransactionListSkeleton } from '@/components/fintech/data-skeletons'
 
 type Referral = {
   referee_unique_id: string
@@ -156,7 +157,7 @@ function ReferPage() {
               <div className="stat-tile"><div className="summary-label">Total earned</div><strong>₹ {loading ? '…' : totalEarned.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong></div>
             </div>
             <h3 className="mb-3 mt-6 font-semibold">Your referrals</h3>
-            {loading ? <p className="text-sm text-muted-foreground">Loading referrals…</p>
+            {loading ? <TransactionListSkeleton rows={2} />
               : referrals.length === 0 ? <p className="text-sm text-muted-foreground">Your invited friends will appear here after they register.</p>
                 : <ul className="divide-y divide-border">{referrals.map((referral) => (
                   <li key={referral.referee_unique_id} className="flex items-center justify-between gap-3 py-3">

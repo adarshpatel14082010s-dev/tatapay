@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
-import { supabase } from '@/lib/db'
 import { platformSettingsSchema, type PlatformSettings } from '@/lib/platform-settings'
+import { getPublicAppSettings } from '@/lib/public-settings.functions'
 
 export function usePlatformSettings() {
   const [settings, setSettings] = useState<PlatformSettings | null>(null)
@@ -13,8 +13,7 @@ export function usePlatformSettings() {
     let active = true
     async function load() {
       try {
-        const { data, error: settingsError } = await supabase.rpc('get_public_app_settings')
-        if (settingsError) throw settingsError
+        const data = await getPublicAppSettings()
         const parsed = platformSettingsSchema.safeParse(data)
         if (!parsed.success) throw new Error('The server returned invalid platform settings.')
         if (active) {

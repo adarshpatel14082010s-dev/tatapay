@@ -7,6 +7,7 @@ import { supabase } from '@/lib/db'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog'
 import { PageHeading, EmptyState } from './shell'
+import { AccountProfileSkeleton, TransactionListSkeleton } from './data-skeletons'
 
 export function PaymentPage() {
  const [method,setMethod]=useState('UPI'); const [copied,setCopied]=useState(false);const [error,setError]=useState('');const [notice,setNotice]=useState(false)
@@ -31,7 +32,7 @@ export function TransactionsPage() {
   <div className="filter-tabs">{['All', 'Deposits', 'Withdrawals'].map(item => <Button key={item} variant={tab === item ? 'default' : 'secondary'} onClick={() => setTab(item)}>{item}</Button>)}</div>
   {error && <p className="error-text" role="alert">{error}</p>}
   <div className="transaction-box">
-   {loading ? <p className="p-4 text-sm text-muted-foreground">Loading transactions…</p> : transactions.length === 0
+   {loading ? <TransactionListSkeleton /> : transactions.length === 0
     ? <EmptyState title={emptyTitle} subtitle="Completed and pending payments will appear here."/>
     : <div className="p-3 space-y-2">{transactions.map(item => <div key={`${item.kind}-${item.id}`} className="flex justify-between gap-3 border-b border-border pb-2 text-sm">
       <div>
@@ -83,7 +84,7 @@ export function MyPage() {
  return <>
   <PageHeading title="My account" subtitle="Your space. Your preferences." />
   {user === undefined
-   ? <div className="account-profile"><div className="profile-avatar"><UserRound size={30} /></div><div><h2 className="font-bold text-xl">Loading…</h2></div></div>
+   ? <AccountProfileSkeleton />
    : user
     ? <>
       <div className="account-profile">

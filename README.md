@@ -47,6 +47,16 @@ The equivalent Drizzle migration is in `drizzle/migrations`; use
 `npx drizzle-kit migrate` when deploying through the configured Drizzle
 connection instead.
 
+## Public settings cache
+
+Public app settings are cached in Upstash Redis for 30 seconds. Wallet,
+transaction, and other user-specific financial records are never cached in
+Redis. To enable the cache, create an Upstash Redis database and set
+`UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` as server-side secrets
+in the TataPay Lovable Cloud project. Do not use `VITE_` prefixes for these
+credentials. Until both secrets are configured, the app reads settings
+directly from Supabase.
+
 INR deposit orders allow up to three unpaid active orders per user. Cancelling
 three INR orders within one hour blocks new INR orders for one hour after the
 latest cancellation. USDT orders expire 15 minutes after creation; deploy the
