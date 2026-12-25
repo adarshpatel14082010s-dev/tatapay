@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { UserRound, Lock, CheckCircle2, Circle } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog'
-import { supabase } from '@/integrations/supabase/client'
+import { supabase } from '@/lib/db'
 import { AuthHelp } from '@/components/auth-help'
 import logo from '@/assets/tatapay-logo.png'
 

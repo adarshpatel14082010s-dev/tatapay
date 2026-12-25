@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Inbox, Check, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { supabase } from '@/integrations/supabase/client'
+import { supabase } from '@/lib/db'
 
 type Row = { id: string; user_id: string; amount: number; account: string; status: string; created_at: string }
 type BankDetails = { account_holder_name: string; account_number: string; ifsc: string }

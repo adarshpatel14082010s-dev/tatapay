@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import { ArrowLeft, Check, Copy, Upload, AlertTriangle, Loader2, Sparkles, Coins, ChevronRight } from 'lucide-react'
-import { supabase } from '@/integrations/supabase/client'
+import { supabase } from '@/lib/db'
 import { Button } from '@/components/ui/button'
 import { useWallet } from '@/hooks/use-wallet'
 import { usePlatformSettings } from '@/hooks/use-platform-settings'

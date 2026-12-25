@@ -4,7 +4,7 @@ import { ArrowLeft, Gift, Copy, Share2, UsersRound } from 'lucide-react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { AppShell } from '@/components/fintech/shell'
-import { supabase } from '@/integrations/supabase/client'
+import { supabase } from '@/lib/db'
 import { usePlatformSettings } from '@/hooks/use-platform-settings'
 
 type Referral = {

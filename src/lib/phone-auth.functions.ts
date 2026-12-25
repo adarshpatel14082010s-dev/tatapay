@@ -1,7 +1,7 @@
 ﻿import { createServerFn } from '@tanstack/react-start'
 import { z } from 'zod'
 
-type SupabaseAdminClient = typeof import('@/integrations/supabase/client.server').supabaseAdmin
+type SupabaseAdminClient = import('./db.server').AdminClient
 
 export const phoneEmail = (digits: string) => `${digits}@phone.tatapay.app`
 
@@ -62,7 +62,7 @@ export const registerWithPassword = createServerFn({ method: 'POST' })
   .inputValidator((d) => regInput.parse(d))
   .handler(async ({ data }) => {
     const digits = `91${data.phone}`
-    const { supabaseAdmin } = await import('@/integrations/supabase/client.server')
+    const supabaseAdmin = await (await import('./db.server')).getAdminClient()
     const { data: existing, error: profileLookupError } = await supabaseAdmin.from('profiles').select('id').eq('phone', digits).maybeSingle()
     if (profileLookupError) {
       console.error('Could not check for an existing profile.', profileLookupError)

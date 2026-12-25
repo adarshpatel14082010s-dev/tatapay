@@ -12,7 +12,7 @@ import { useEffect, useState, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { supabase } from "@/integrations/supabase/client";
+import { supabase } from "@/lib/db";
 import { Toaster } from "@/components/ui/sonner";
 import { AppOnlyGate } from "@/components/app-only-gate";
 import { isAndroidWebView } from "@/lib/native-app";

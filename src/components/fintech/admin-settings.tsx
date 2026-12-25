@@ -1,7 +1,7 @@
 ﻿import { useEffect, useState } from 'react'
 import { Check, Plus, Save, Trash2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { supabase } from '@/integrations/supabase/client'
+import { supabase } from '@/lib/db'
 import { defaultPlatformSettings, platformSettingsSchema, type PlatformSettings } from '@/lib/platform-settings'
 
 const localDateTime = (value: string | null | undefined) => {

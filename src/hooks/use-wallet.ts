@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { supabase } from '@/integrations/supabase/client'
-import type { Tables } from '@/integrations/supabase/types'
+import { supabase } from '@/lib/db'
+import type { Tables } from '@/lib/database-schema'
 import { calculateWallet } from '@/lib/wallet'
 
 type WalletData = { userId: string | null; uniqueId: string; signupBonus: number; referralBonus: number; deposits: Tables<'deposits'>[]; withdrawals: Tables<'withdrawals'>[]; credits: Tables<'wallet_credits'>[] }

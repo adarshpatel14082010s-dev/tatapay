@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import { ArrowDownLeft, CircleAlert, Clock3, Landmark, Smartphone } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { supabase } from '@/integrations/supabase/client'
+import { supabase } from '@/lib/db'
 import { usePlatformSettings } from '@/hooks/use-platform-settings'
 import { useWallet } from '@/hooks/use-wallet'
 import {

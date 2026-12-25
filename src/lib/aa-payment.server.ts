@@ -2,7 +2,7 @@
 import { getRequest } from '@tanstack/react-start/server'
 import { z } from 'zod'
 
-type SupabaseAdminClient = typeof import('@/integrations/supabase/client.server').supabaseAdmin
+type SupabaseAdminClient = import('./db.server').AdminClient
 
 const consentInput = z.object({
   receiverId: z.string().uuid(),
@@ -27,7 +27,7 @@ async function getAuthUserId(request: Request, supabaseAdmin: SupabaseAdminClien
 export const create24HrConsent = createServerFn({ method: 'POST' })
   .inputValidator((d) => consentInput.parse(d))
   .handler(async ({ data }) => {
-    const { supabaseAdmin } = await import('@/integrations/supabase/client.server')
+    const supabaseAdmin = await (await import('./db.server')).getAdminClient()
     const userId = await getAuthUserId(getRequest(), supabaseAdmin)
     if (!userId) return { ok: false as const, error: 'Authentication required.' }
 
@@ -78,7 +78,7 @@ export const create24HrConsent = createServerFn({ method: 'POST' })
 export const verifyScreenshotPayment = createServerFn({ method: 'POST' })
   .inputValidator((d) => verifyInput.parse(d))
   .handler(async ({ data }) => {
-    const { supabaseAdmin } = await import('@/integrations/supabase/client.server')
+    const supabaseAdmin = await (await import('./db.server')).getAdminClient()
     const userId = await getAuthUserId(getRequest(), supabaseAdmin)
     if (!userId) return { ok: false as const, error: 'Authentication required.' }
 

@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react'
 import { CircleUser, Lock, Phone, Link as LinkIcon, ArrowLeft } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { supabase } from '@/integrations/supabase/client'
+import { supabase } from '@/lib/db'
 import { AuthHelp } from '@/components/auth-help'
 import { registerWithPassword } from '@/lib/phone-auth.functions'
 

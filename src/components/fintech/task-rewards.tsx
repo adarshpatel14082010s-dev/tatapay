@@ -3,8 +3,8 @@ import { useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
 import { ArrowLeft, ChevronDown, CircleHelp, Gift, Star, UsersRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { supabase } from "@/integrations/supabase/client";
-import type { Tables } from "@/integrations/supabase/types";
+import { supabase } from "@/lib/db";
+import type { Tables } from "@/lib/database-schema";
 import {
   approvedDepositTotalCents,
   getDailyDepositBonusTier,

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Inbox, Plus, PauseCircle, PlayCircle } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { supabase } from '@/integrations/supabase/client'
+import { supabase } from '@/lib/db'
 
 type Payin = { id: string; upi_id: string; payee_name: string; is_active: boolean; created_at: string }
 

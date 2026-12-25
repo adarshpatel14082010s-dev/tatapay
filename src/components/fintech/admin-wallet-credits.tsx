@@ -1,6 +1,6 @@
 ﻿import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
-import { supabase } from "@/integrations/supabase/client";
+import { supabase } from "@/lib/db";
 
 type CreditUser = {
   user_id: string;

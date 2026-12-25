@@ -1,5 +1,5 @@
 ﻿import { useEffect, useRef, useState } from 'react'
-import { supabase } from '@/integrations/supabase/client'
+import { supabase } from '@/lib/db'
 import { AdminDeposits } from './admin-deposits'
 import { AdminWithdrawals } from './admin-withdrawals'
 import { AdminPayins } from './admin-payins'

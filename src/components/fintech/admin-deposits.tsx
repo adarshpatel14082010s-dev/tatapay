@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Inbox, Check, X, Image as ImageIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { supabase } from '@/integrations/supabase/client'
+import { supabase } from '@/lib/db'
 import { useUsdtSettings } from '@/hooks/use-usdt-settings'
 import { applyRateToCents, formatInrCents, formatRateAsPercent, inrToUsdtDisplay, parseInrCents, type UsdtRate } from '@/lib/usdt'
 
