@@ -1,4 +1,4 @@
-# MintPay Transit
+# Tata Pay
 
 Build me an iPhone and Android app for like mintpay bus first only make a blank page and 1st make a apk
 
