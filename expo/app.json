@@ -7,7 +7,11 @@
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
     "scheme": "tatapay",
-    "platforms": ["ios", "android", "web"],
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ],
     "ios": {
       "supportsTablet": false,
       "requireFullScreen": true,
@@ -31,7 +35,15 @@
       "versionCode": 2
     },
     "extra": {
-      "tatapayUrl": "https://mintpay-transit-hop.lovable.app"
+      "tatapayUrl": "https://mintpay-transit-hop.lovable.app",
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "7d9c021a-ec28-43e4-b94e-12f07967dc52"
+      }
     }
   }
 }
