@@ -52,3 +52,10 @@ INR deposit orders allow up to three unpaid active orders per user. Cancelling
 three INR orders within one hour blocks new INR orders for one hour after the
 latest cancellation. USDT orders expire 15 minutes after creation; deploy the
 Supabase migration before deploying the frontend.
+
+## Lovable SQL Editor
+
+For a new, empty TataPay database, run `TATAPAY_DATABASE_SETUP.sql` once.
+For an existing database whose app settings RPC returns invalid settings, run
+`TATAPAY_SETTINGS_FIX.sql` to add the first-deposit bonus tier expected by the
+app. Do not run the full setup script on an already initialized database.
