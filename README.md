@@ -1,4 +1,4 @@
-﻿# TataPay App
+# TataPay App
 
 this type of interfqace
 
