@@ -24,6 +24,7 @@ dist-ssr
 # Wrangler / Cloudflare
 .wrangler/
 .dev.vars
+/public/downloads/TataPay_v1.0.0.apk
 
 # Editor directories and files
 .vscode/*
