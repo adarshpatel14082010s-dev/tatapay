@@ -27,10 +27,10 @@ npm run dev
 
 ## Android app download
 
-The website shows an APK-required screen outside the Android app. The download
-button serves `public/downloads/TataPay_v1.0.0.apk` by default. To use a
-different APK hosted elsewhere, set `VITE_ANDROID_APK_URL` to its public HTTPS
-download URL in the frontend deployment environment.
+The website shows an APK-required screen outside the Android app. Set
+`VITE_ANDROID_APK_URL` to the public HTTPS download URL of a freshly rebuilt
+TataPay APK in the frontend deployment environment. Do not reuse or rename a
+MintPay APK; its package name, signature, manifest and app identity remain MintPay.
 
 ## USDT deposit settings
 
