@@ -1,0 +1,33 @@
+{
+  "configVersion": 0,
+  "apple": {
+    "info": {
+      "en-US": {
+        "title": "Tata Pay",
+        "subtitle": "Simple, Smooth Mobile Payments",
+        "description": "Tata Pay is built to make paying feel effortless.\n\nEnjoy a clean, modern interface with smooth animations, tactile haptic feedback, and a polished look that feels at home on your iPhone.\n\nStay in the loop with notifications, and jump to what you need faster with quick actions from your home screen.\n\nOpen the app and get started in moments.",
+        "keywords": [
+          "wallet",
+          "money",
+          "transfer",
+          "bills",
+          "finance",
+          "send",
+          "upi",
+          "recharge",
+          "banking"
+        ],
+        "promoText": ""
+      }
+    }
+  },
+  "play": {
+    "info": {
+      "en-US": {
+        "title": "Tata Pay",
+        "shortDescription": "A clean, smooth app for everyday mobile payments and notifications.",
+        "fullDescription": "Tata Pay brings a clean, modern experience to your phone. The interface is designed to feel smooth and responsive, with fluid animations and gradient visuals that make every screen pleasant to use.\n\nStay informed with notifications, so you do not miss what matters. Quick actions from your home screen help you get where you are going in fewer taps, and haptic feedback makes interactions feel natural and satisfying.\n\nThe layout adapts to your device, with careful handling of safe areas and screen sizes so content always looks right. Your preferences are stored locally on the device for a fast, familiar experience each time you return.\n\nIf you are looking for a simple payments app with a polished design, this one is made for you. Install it and see how easy everyday payments can feel."
+      }
+    }
+  }
+}
