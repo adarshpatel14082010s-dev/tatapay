@@ -26,7 +26,7 @@ DECLARE
   new_id TEXT;
 BEGIN
   LOOP
-    new_id := 'MP' || upper(substr(replace(gen_random_uuid()::text, '-', ''), 1, 8));
+    new_id := 'TP' || upper(substr(replace(gen_random_uuid()::text, '-', ''), 1, 8));
     EXIT WHEN NOT EXISTS (SELECT 1 FROM public.profiles WHERE unique_id = new_id);
   END LOOP;
   RETURN new_id;
