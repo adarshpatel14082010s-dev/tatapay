@@ -22,7 +22,7 @@ CREATE POLICY "Admins manage payin accounts"
 
 -- Seed the payment receiver the app already uses, so orders keep working
 INSERT INTO public.payin_accounts (upi_id, payee_name)
-VALUES ('BHARATPE2B0U0L7W9O64622@unitype', 'MintPay Payments');
+VALUES ('BHARATPE2B0U0L7W9O64622@unitype', 'TataPay Payments');
 
 -- Record which receiver each deposit order pointed at
 ALTER TABLE public.deposits ADD COLUMN receiver_account_id uuid REFERENCES public.payin_accounts(id);

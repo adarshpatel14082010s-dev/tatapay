@@ -131,7 +131,7 @@ BEGIN
   IF _user_id IS NULL OR _user_id = auth.uid()
     OR NOT EXISTS (SELECT 1 FROM public.profiles WHERE id = _user_id)
     OR public.has_role(_user_id, 'admin') THEN
-    RAISE EXCEPTION 'Choose an existing non-admin MintPay account.';
+    RAISE EXCEPTION 'Choose an existing non-admin TataPay account.';
   END IF;
 
   INSERT INTO public.local_admins (user_id, granted_by, granted_at, revoked_at)

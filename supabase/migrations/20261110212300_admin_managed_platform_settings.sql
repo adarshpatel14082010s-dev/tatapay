@@ -18,7 +18,7 @@ CREATE TABLE IF NOT EXISTS public.platform_settings (
   announcement_active boolean NOT NULL DEFAULT false,
   announcement_title text NOT NULL DEFAULT '',
   announcement_body text NOT NULL DEFAULT '',
-  support_contact text NOT NULL DEFAULT 'https://t.me/MintPaysupport',
+  support_contact text NOT NULL DEFAULT 'https://t.me/TataPaysupport',
   faqs jsonb NOT NULL DEFAULT '[]'::jsonb CHECK (jsonb_typeof(faqs) = 'array'),
   updated_at timestamptz NOT NULL DEFAULT now(),
   updated_by uuid REFERENCES auth.users(id)

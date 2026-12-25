@@ -32,7 +32,7 @@ BEGIN
     RAISE EXCEPTION 'Admin access required.';
   END IF;
   IF _unique_id IS NULL OR length(btrim(_unique_id)) < 2 OR length(btrim(_unique_id)) > 32 THEN
-    RAISE EXCEPTION 'Enter a valid MintPay user ID.';
+    RAISE EXCEPTION 'Enter a valid TataPay user ID.';
   END IF;
 
   RETURN QUERY

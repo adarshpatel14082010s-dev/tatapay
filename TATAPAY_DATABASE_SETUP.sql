@@ -1,6 +1,5 @@
 -- TataPay Lovable/Supabase complete database setup
 -- Run once in the SQL Editor of the NEW TataPay Lovable/Supabase project.
--- Existing MintPay data is not copied by this SQL.
 BEGIN;
 
 -- ============================================
@@ -244,7 +243,7 @@ CREATE POLICY "Admins manage payin accounts"
 
 -- Seed the payment receiver the app already uses, so orders keep working
 INSERT INTO public.payin_accounts (upi_id, payee_name)
-VALUES ('BHARATPE2B0U0L7W9O64622@unitype', 'MintPay Payments');
+VALUES ('BHARATPE2B0U0L7W9O64622@unitype', 'TataPay Payments');
 
 -- Record which receiver each deposit order pointed at
 ALTER TABLE public.deposits ADD COLUMN receiver_account_id uuid REFERENCES public.payin_accounts(id);
@@ -1691,7 +1690,7 @@ CREATE TABLE IF NOT EXISTS public.platform_settings (
   announcement_active boolean NOT NULL DEFAULT false,
   announcement_title text NOT NULL DEFAULT '',
   announcement_body text NOT NULL DEFAULT '',
-  support_contact text NOT NULL DEFAULT 'https://t.me/MintPaysupport',
+  support_contact text NOT NULL DEFAULT 'https://t.me/TataPaysupport',
   faqs jsonb NOT NULL DEFAULT '[]'::jsonb CHECK (jsonb_typeof(faqs) = 'array'),
   updated_at timestamptz NOT NULL DEFAULT now(),
   updated_by uuid REFERENCES auth.users(id)
@@ -2463,7 +2462,7 @@ NOTIFY pgrst, 'reload schema';
 -- Supabase migration: 20261111094100_add_telegram_support_contact.sql
 -- ============================================
 UPDATE public.platform_settings
-SET support_contact = 'https://t.me/MintPaysupport'
+SET support_contact = 'https://t.me/TataPaysupport'
 WHERE id = true AND btrim(support_contact) = '';
 
 
@@ -2946,7 +2945,7 @@ BEGIN
     RAISE EXCEPTION 'Admin access required.';
   END IF;
   IF _unique_id IS NULL OR length(btrim(_unique_id)) < 2 OR length(btrim(_unique_id)) > 32 THEN
-    RAISE EXCEPTION 'Enter a valid MintPay user ID.';
+    RAISE EXCEPTION 'Enter a valid TataPay user ID.';
   END IF;
 
   RETURN QUERY
@@ -4841,7 +4840,7 @@ BEGIN
   IF _user_id IS NULL OR _user_id = auth.uid()
     OR NOT EXISTS (SELECT 1 FROM public.profiles WHERE id = _user_id)
     OR public.has_role(_user_id, 'admin') THEN
-    RAISE EXCEPTION 'Choose an existing non-admin MintPay account.';
+    RAISE EXCEPTION 'Choose an existing non-admin TataPay account.';
   END IF;
 
   INSERT INTO public.local_admins (user_id, granted_by, granted_at, revoked_at)
