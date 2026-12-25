@@ -5,6 +5,7 @@ COMMENT ON COLUMN public.deposits.payment_method IS 'Deposit channel: upi (defau
 COMMENT ON COLUMN public.deposits.network IS 'For USDT deposits: trc20 or bsc20; null for UPI deposits';
 COMMENT ON COLUMN public.deposits.txid IS 'Crypto transaction hash submitted as proof for USDT deposits';
 
+DROP FUNCTION IF EXISTS public.create_usdt_order(numeric, text);
 CREATE OR REPLACE FUNCTION public.create_usdt_order(_amount numeric, _network text)
 RETURNS TABLE (order_no text, order_amount numeric, inr_value numeric, order_network text, order_created_at timestamptz)
 LANGUAGE plpgsql

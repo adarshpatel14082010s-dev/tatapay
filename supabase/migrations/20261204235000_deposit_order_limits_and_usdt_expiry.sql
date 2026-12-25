@@ -50,6 +50,7 @@ BEGIN
 END;
 $$;
 
+DROP FUNCTION IF EXISTS public.create_deposit_order(numeric, text, text);
 CREATE OR REPLACE FUNCTION public.create_deposit_order(
   _amount numeric,
   _payer_wallet text,
@@ -186,6 +187,7 @@ $$;
 REVOKE ALL ON FUNCTION public.create_deposit_order(numeric, text, text) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.create_deposit_order(numeric, text, text) TO authenticated;
 
+DROP FUNCTION IF EXISTS public.get_active_deposit_order();
 CREATE OR REPLACE FUNCTION public.get_active_deposit_order()
 RETURNS TABLE (
   order_no text,
@@ -384,6 +386,7 @@ $$;
 REVOKE ALL ON FUNCTION public.create_usdt_order(numeric, text) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.create_usdt_order(numeric, text) TO authenticated;
 
+DROP FUNCTION IF EXISTS public.submit_deposit_proof(text, text, text);
 CREATE OR REPLACE FUNCTION public.submit_deposit_proof(
   _order_no text,
   _txid text,

@@ -1,3 +1,4 @@
+DROP FUNCTION IF EXISTS public.create_deposit_order(numeric, text, text);
 CREATE OR REPLACE FUNCTION public.create_deposit_order(
   _amount numeric,
   _payer_wallet text,

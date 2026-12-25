@@ -28,6 +28,7 @@ VALUES ('BHARATPE2B0U0L7W9O64622@unitype', 'TataPay Payments');
 ALTER TABLE public.deposits ADD COLUMN receiver_account_id uuid REFERENCES public.payin_accounts(id);
 
 -- Server-side order creation with pre-order validation and P2P receiver routing
+DROP FUNCTION IF EXISTS public.create_deposit_order(numeric);
 CREATE OR REPLACE FUNCTION public.create_deposit_order(_amount numeric)
 RETURNS TABLE (order_upi_id text, order_payee_name text, order_receiver_id uuid)
 LANGUAGE plpgsql

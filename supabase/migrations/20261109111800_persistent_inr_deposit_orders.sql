@@ -107,6 +107,7 @@ $$;
 REVOKE ALL ON FUNCTION public.create_deposit_order(numeric, text, text) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.create_deposit_order(numeric, text, text) TO authenticated;
 
+DROP FUNCTION IF EXISTS public.get_active_deposit_order();
 CREATE OR REPLACE FUNCTION public.get_active_deposit_order()
 RETURNS TABLE (
   order_no text,

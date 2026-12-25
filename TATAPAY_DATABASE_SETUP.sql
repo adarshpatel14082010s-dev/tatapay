@@ -249,6 +249,7 @@ VALUES ('BHARATPE2B0U0L7W9O64622@unitype', 'TataPay Payments');
 ALTER TABLE public.deposits ADD COLUMN receiver_account_id uuid REFERENCES public.payin_accounts(id);
 
 -- Server-side order creation with pre-order validation and P2P receiver routing
+DROP FUNCTION IF EXISTS public.create_deposit_order(numeric);
 CREATE OR REPLACE FUNCTION public.create_deposit_order(_amount numeric)
 RETURNS TABLE (order_upi_id text, order_payee_name text, order_receiver_id uuid)
 LANGUAGE plpgsql
@@ -290,6 +291,7 @@ COMMENT ON COLUMN public.deposits.payment_method IS 'Deposit channel: upi (defau
 COMMENT ON COLUMN public.deposits.network IS 'For USDT deposits: trc20 or bsc20; null for UPI deposits';
 COMMENT ON COLUMN public.deposits.txid IS 'Crypto transaction hash submitted as proof for USDT deposits';
 
+DROP FUNCTION IF EXISTS public.create_usdt_order(numeric, text);
 CREATE OR REPLACE FUNCTION public.create_usdt_order(_amount numeric, _network text)
 RETURNS TABLE (order_no text, order_amount numeric, inr_value numeric, order_network text, order_created_at timestamptz)
 LANGUAGE plpgsql
@@ -355,6 +357,7 @@ GRANT EXECUTE ON FUNCTION public.submit_deposit_proof(text, text, text) TO authe
 -- ============================================
 -- Base migration: 0010_usdt_order_limits.sql
 -- ============================================
+DROP FUNCTION IF EXISTS public.create_usdt_order(numeric, text);
 CREATE OR REPLACE FUNCTION public.create_usdt_order(_amount numeric, _network text)
 RETURNS TABLE (order_no text, order_amount numeric, inr_value numeric, order_network text, order_created_at timestamptz)
 LANGUAGE plpgsql
@@ -390,6 +393,7 @@ GRANT EXECUTE ON FUNCTION public.create_usdt_order(numeric, text) TO authenticat
 -- ============================================
 -- Base migration: 0011_deposit_limits.sql
 -- ============================================
+DROP FUNCTION IF EXISTS public.create_usdt_order(numeric, text);
 CREATE OR REPLACE FUNCTION public.create_usdt_order(_amount numeric, _network text)
 RETURNS TABLE (order_no text, order_amount numeric, inr_value numeric, order_network text, order_created_at timestamptz)
 LANGUAGE plpgsql
@@ -421,6 +425,7 @@ REVOKE ALL ON FUNCTION public.create_usdt_order(numeric, text) FROM PUBLIC;
 REVOKE ALL ON FUNCTION public.create_usdt_order(numeric, text) FROM anon;
 GRANT EXECUTE ON FUNCTION public.create_usdt_order(numeric, text) TO authenticated;
 
+DROP FUNCTION IF EXISTS public.create_deposit_order(numeric);
 CREATE OR REPLACE FUNCTION public.create_deposit_order(_amount numeric)
 RETURNS TABLE (order_upi_id text, order_payee_name text, order_receiver_id uuid)
 LANGUAGE plpgsql
@@ -456,6 +461,7 @@ GRANT EXECUTE ON FUNCTION public.create_deposit_order(numeric) TO service_role;
 -- ============================================
 -- Base migration: 0012_usdt_exchange_rate.sql
 -- ============================================
+DROP FUNCTION IF EXISTS public.create_usdt_order(numeric, text);
 CREATE OR REPLACE FUNCTION public.create_usdt_order(_amount numeric, _network text)
 RETURNS TABLE (order_no text, order_amount numeric, inr_value numeric, order_network text, order_created_at timestamptz)
 LANGUAGE plpgsql
@@ -491,6 +497,7 @@ GRANT EXECUTE ON FUNCTION public.create_usdt_order(numeric, text) TO authenticat
 -- ============================================
 -- Base migration: 0013_inr_deposit_limits.sql
 -- ============================================
+DROP FUNCTION IF EXISTS public.create_deposit_order(numeric);
 CREATE OR REPLACE FUNCTION public.create_deposit_order(_amount numeric)
 RETURNS TABLE (order_upi_id text, order_payee_name text, order_receiver_id uuid)
 LANGUAGE plpgsql
@@ -526,6 +533,7 @@ GRANT EXECUTE ON FUNCTION public.create_deposit_order(numeric) TO service_role;
 -- ============================================
 -- Base migration: 0014_usdt_order_limits.sql
 -- ============================================
+DROP FUNCTION IF EXISTS public.create_usdt_order(numeric, text);
 CREATE OR REPLACE FUNCTION public.create_usdt_order(_amount numeric, _network text)
 RETURNS TABLE (order_no text, order_amount numeric, inr_value numeric, order_network text, order_created_at timestamptz)
 LANGUAGE plpgsql
@@ -689,6 +697,7 @@ WHERE id = true;
 -- ============================================
 -- Supabase migration: 20261108164100_fix_usdt_order_limits.sql
 -- ============================================
+DROP FUNCTION IF EXISTS public.create_usdt_order(numeric, text);
 CREATE OR REPLACE FUNCTION public.create_usdt_order(_amount numeric, _network text)
 RETURNS TABLE (order_no text, order_amount numeric, inr_value numeric, order_network text, order_created_at timestamptz)
 LANGUAGE plpgsql
@@ -960,6 +969,7 @@ $$;
 REVOKE ALL ON FUNCTION public.create_deposit_order(numeric, text, text) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.create_deposit_order(numeric, text, text) TO authenticated;
 
+DROP FUNCTION IF EXISTS public.get_active_deposit_order();
 CREATE OR REPLACE FUNCTION public.get_active_deposit_order()
 RETURNS TABLE (
   order_no text,
@@ -1155,6 +1165,7 @@ NOTIFY pgrst, 'reload schema';
 -- ============================================
 -- Supabase migration: 20261110103500_optional_inr_payer_account.sql
 -- ============================================
+DROP FUNCTION IF EXISTS public.create_deposit_order(numeric, text, text);
 CREATE OR REPLACE FUNCTION public.create_deposit_order(
   _amount numeric,
   _payer_wallet text,
@@ -1550,6 +1561,7 @@ NOTIFY pgrst, 'reload schema';
 -- ============================================
 -- Supabase migration: 20261110210000_rotate_inr_payin_account_per_user.sql
 -- ============================================
+DROP FUNCTION IF EXISTS public.create_deposit_order(numeric, text, text);
 CREATE OR REPLACE FUNCTION public.create_deposit_order(
   _amount numeric,
   _payer_wallet text,
@@ -2066,6 +2078,7 @@ $$;
 REVOKE ALL ON FUNCTION public.get_usdt_deposit_settings() FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION public.get_usdt_deposit_settings() TO anon, authenticated;
 
+DROP FUNCTION IF EXISTS public.create_deposit_order(numeric, text, text);
 CREATE OR REPLACE FUNCTION public.create_deposit_order(
   _amount numeric,
   _payer_wallet text,
@@ -3910,6 +3923,7 @@ BEGIN
 END;
 $$;
 
+DROP FUNCTION IF EXISTS public.create_deposit_order(numeric, text, text);
 CREATE OR REPLACE FUNCTION public.create_deposit_order(
   _amount numeric,
   _payer_wallet text,
@@ -4046,6 +4060,7 @@ $$;
 REVOKE ALL ON FUNCTION public.create_deposit_order(numeric, text, text) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.create_deposit_order(numeric, text, text) TO authenticated;
 
+DROP FUNCTION IF EXISTS public.get_active_deposit_order();
 CREATE OR REPLACE FUNCTION public.get_active_deposit_order()
 RETURNS TABLE (
   order_no text,
@@ -4244,6 +4259,7 @@ $$;
 REVOKE ALL ON FUNCTION public.create_usdt_order(numeric, text) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.create_usdt_order(numeric, text) TO authenticated;
 
+DROP FUNCTION IF EXISTS public.submit_deposit_proof(text, text, text);
 CREATE OR REPLACE FUNCTION public.submit_deposit_proof(
   _order_no text,
   _txid text,

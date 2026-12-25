@@ -1,3 +1,4 @@
+DROP FUNCTION IF EXISTS public.create_usdt_order(numeric, text);
 CREATE OR REPLACE FUNCTION public.create_usdt_order(_amount numeric, _network text)
 RETURNS TABLE (order_no text, order_amount numeric, inr_value numeric, order_network text, order_created_at timestamptz)
 LANGUAGE plpgsql
@@ -29,6 +30,7 @@ REVOKE ALL ON FUNCTION public.create_usdt_order(numeric, text) FROM PUBLIC;
 REVOKE ALL ON FUNCTION public.create_usdt_order(numeric, text) FROM anon;
 GRANT EXECUTE ON FUNCTION public.create_usdt_order(numeric, text) TO authenticated;
 
+DROP FUNCTION IF EXISTS public.create_deposit_order(numeric);
 CREATE OR REPLACE FUNCTION public.create_deposit_order(_amount numeric)
 RETURNS TABLE (order_upi_id text, order_payee_name text, order_receiver_id uuid)
 LANGUAGE plpgsql

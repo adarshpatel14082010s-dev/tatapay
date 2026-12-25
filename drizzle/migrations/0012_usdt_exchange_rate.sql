@@ -1,3 +1,4 @@
+DROP FUNCTION IF EXISTS public.create_usdt_order(numeric, text);
 CREATE OR REPLACE FUNCTION public.create_usdt_order(_amount numeric, _network text)
 RETURNS TABLE (order_no text, order_amount numeric, inr_value numeric, order_network text, order_created_at timestamptz)
 LANGUAGE plpgsql

@@ -1,3 +1,4 @@
+DROP FUNCTION IF EXISTS public.create_deposit_order(numeric);
 CREATE OR REPLACE FUNCTION public.create_deposit_order(_amount numeric)
 RETURNS TABLE (order_upi_id text, order_payee_name text, order_receiver_id uuid)
 LANGUAGE plpgsql
