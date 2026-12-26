@@ -33,6 +33,7 @@ function AuthPage() {
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   const [privacy, setPrivacy] = useState(false)
+  const [checkingSession, setCheckingSession] = useState(true)
 
   const validPhone = /^[6-9]\d{9}$/.test(phone)
 
@@ -41,12 +42,28 @@ function AuthPage() {
     void supabase.auth.getSession().then(({ data, error }) => {
       if (error) {
         console.error('Could not restore the existing sign-in session.', error)
+        if (active) setCheckingSession(false)
         return
       }
-      if (active && data.session) navigate({ to: '/' })
+      if (active && data.session) {
+        navigate({ to: '/' })
+      } else if (active) {
+        setCheckingSession(false)
+      }
+    }).catch((error: unknown) => {
+      console.error('Could not restore the existing sign-in session.', error)
+      if (active) setCheckingSession(false)
     })
     return () => { active = false }
   }, [navigate])
+
+  if (checkingSession) {
+    return (
+      <div className="flex min-h-dvh items-center justify-center bg-background">
+        <img src={logo} alt="TataPay" width={96} height={96} className="h-24 w-24 object-contain" />
+      </div>
+    )
+  }
 
   async function login(e: React.FormEvent) {
     e.preventDefault(); setError('')
