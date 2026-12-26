@@ -19,6 +19,7 @@ export function AdminSettings() {
   const [saved, setSaved] = useState('')
   const [posterGenerating, setPosterGenerating] = useState(false)
   const [posterError, setPosterError] = useState('')
+  const [posterPreviewFailed, setPosterPreviewFailed] = useState(false)
   const [savedPosterPath, setSavedPosterPath] = useState<string | null>(null)
   const [audit, setAudit] = useState<{ id: number; action: string; created_at: string }[]>([])
 
@@ -132,6 +133,10 @@ export function AdminSettings() {
   const posterPreviewUrl = settings.announcement_image_path
     ? supabase.storage.from('announcement-posters').getPublicUrl(settings.announcement_image_path).data.publicUrl
     : null
+
+  useEffect(() => {
+    setPosterPreviewFailed(false)
+  }, [posterPreviewUrl])
 
   const input = 'form-input'
   if (loading) return <p className="text-sm text-muted-foreground">Loading secure settings…</p>
@@ -249,7 +254,8 @@ export function AdminSettings() {
               </Button>
             </div>
             {posterError && <p className="text-sm text-destructive" role="alert">{posterError}</p>}
-            {posterPreviewUrl && <img src={posterPreviewUrl} alt="Generated announcement poster preview" className="mx-auto max-h-80 w-full rounded-lg border object-contain" />}
+            {posterPreviewUrl && !posterPreviewFailed && <img src={posterPreviewUrl} alt="Generated announcement poster preview" className="mx-auto max-h-80 w-full rounded-lg border object-contain" onError={() => setPosterPreviewFailed(true)} />}
+            {posterPreviewUrl && posterPreviewFailed && <p className="text-sm text-destructive" role="alert">The poster file could not be loaded. Check the announcement-posters storage bucket and migration.</p>}
             {settings.announcement_image_path !== savedPosterPath && settings.announcement_image_path && <p className="text-xs text-muted-foreground">Poster preview is not published yet. Save platform settings to publish it.</p>}
           </div>
           <label className="field-label mt-3">Support contact or instructions<textarea className={input} maxLength={200} rows={2} value={settings.support_contact} onChange={event => update('support_contact', event.target.value)} /></label>

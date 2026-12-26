@@ -29,7 +29,7 @@ export function usePlatformSettings() {
     }
 
     void load()
-    const timer = window.setInterval(() => { if (!document.hidden) void load() }, 30000)
+    const timer = window.setInterval(() => { if (!document.hidden) void load() }, 10000)
     const onFocus = () => { void load() }
     window.addEventListener('focus', onFocus)
     return () => {

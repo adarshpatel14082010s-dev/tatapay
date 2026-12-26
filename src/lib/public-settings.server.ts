@@ -2,7 +2,7 @@ import { getAdminClient } from "./db.server";
 import { platformSettingsSchema } from "./platform-settings";
 
 const CACHE_KEY = "tatapay:public-app-settings:v1";
-const CACHE_TTL_SECONDS = 30;
+const CACHE_TTL_SECONDS = 5;
 let warnedRedisUnavailable = false;
 
 type RedisConfig = {
