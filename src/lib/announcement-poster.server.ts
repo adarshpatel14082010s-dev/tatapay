@@ -1,47 +1,71 @@
 import { randomUUID } from "node:crypto";
+import { GatewayError, generateImage } from "@lovable.dev/ai-gateway";
 import { getRequest } from "@tanstack/react-start/server";
 import { getAdminClient } from "./db.server";
 
-const GEMINI_IMAGE_MODEL = "gemini-3.1-flash-lite-image";
+const POSTER_IMAGE_MODEL = "google/gemini-3.1-flash-lite-image";
 const POSTER_BUCKET = "announcement-posters";
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 
 type GeneratedImage = {
-  data: string;
+  bytes: Uint8Array;
   mimeType: "image/png" | "image/jpeg" | "image/webp";
 };
 
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
+const BASE64_PATTERN = /^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/;
+
+function detectImageMimeType(bytes: Uint8Array): GeneratedImage["mimeType"] | null {
+  const startsWith = (signature: number[], offset = 0) =>
+    signature.every((value, index) => bytes[offset + index] === value);
+
+  if (startsWith([0x89, 0x50, 0x4e, 0x47])) return "image/png";
+  if (startsWith([0xff, 0xd8, 0xff])) return "image/jpeg";
+  if (startsWith([0x52, 0x49, 0x46, 0x46]) && startsWith([0x57, 0x45, 0x42, 0x50], 8)) {
+    return "image/webp";
+  }
+  return null;
 }
 
-function readGeneratedImage(payload: unknown): GeneratedImage {
-  if (!isRecord(payload)) {
-    throw new Error("Gemini returned an invalid image response.");
+async function readGeneratedImage(image: {
+  b64_json?: string;
+  url?: string;
+}): Promise<GeneratedImage> {
+  let bytes: Uint8Array;
+  if (image.b64_json) {
+    if (!BASE64_PATTERN.test(image.b64_json)) {
+      throw new Error("The AI service returned invalid image data.");
+    }
+    bytes = Buffer.from(image.b64_json, "base64");
+  } else if (image.url) {
+    const download = await fetch(image.url);
+    if (!download.ok) {
+      throw new Error("Could not download the generated poster image.");
+    }
+    bytes = new Uint8Array(await download.arrayBuffer());
+  } else {
+    throw new Error("The AI service did not return a generated poster image.");
   }
 
-  const interaction = isRecord(payload["interaction"]) ? payload["interaction"] : payload;
-  let image = isRecord(interaction["output_image"]) ? interaction["output_image"] : null;
-
-  if (!image && Array.isArray(interaction["output"])) {
-    const outputImage = interaction["output"].find(
-      (item) => isRecord(item) && item["type"] === "image",
-    );
-    if (isRecord(outputImage)) image = outputImage;
+  const mimeType = detectImageMimeType(bytes);
+  if (!mimeType) {
+    throw new Error("The AI service returned an unsupported poster image format.");
   }
+  return { bytes, mimeType };
+}
 
-  if (!image || typeof image["data"] !== "string" || typeof image["mime_type"] !== "string") {
-    throw new Error("Gemini did not return a generated poster image.");
+function describeGatewayFailure(error: GatewayError) {
+  switch (error.code) {
+    case "payment_required":
+      return "Poster generation is paused because the workspace is out of AI credits.";
+    case "rate_limited":
+      return "The AI service is busy right now. Wait a moment and try again.";
+    case "permission_denied":
+      return "This workspace is not allowed to use the poster image model.";
+    case "request_rejected":
+      return "The AI service rejected this announcement. Change the title or message and try again.";
+    default:
+      return "The AI service could not generate a poster. Please try again later.";
   }
-
-  if (!["image/png", "image/jpeg", "image/webp"].includes(image["mime_type"])) {
-    throw new Error("Gemini returned an unsupported poster image format.");
-  }
-
-  return {
-    data: image["data"],
-    mimeType: image["mime_type"] as GeneratedImage["mimeType"],
-  };
 }
 
 function getImageExtension(mimeType: GeneratedImage["mimeType"]) {
@@ -81,11 +105,6 @@ export async function generateAnnouncementPosterImage(input: { title: string; bo
     throw new Error("Only an administrator can generate announcement posters.");
   }
 
-  const apiKey = process.env["GEMINI_API_KEY"]?.trim();
-  if (!apiKey) {
-    throw new Error("GEMINI_API_KEY is not configured as a server-side secret.");
-  }
-
   const prompt = [
     "Create a polished, portrait 4:5 announcement poster illustration for an Indian digital payments app.",
     "Use a clean, trustworthy fintech visual style with a teal/green and white palette and a single clear focal illustration.",
@@ -95,48 +114,23 @@ export async function generateAnnouncementPosterImage(input: { title: string; bo
     `Message: ${input.body || "(none)"}`,
   ].join("\n");
 
-  let response: Response;
+  let generatedImage: GeneratedImage;
   try {
-    response = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {
-      method: "POST",
-      headers: {
-        "x-goog-api-key": apiKey,
-        "Content-Type": "application/json",
-        "Api-Revision": "2026-05-20",
-      },
-      body: JSON.stringify({
-        model: GEMINI_IMAGE_MODEL,
-        input: [{ type: "text", text: prompt }],
-      }),
-    });
+    const result = await generateImage({ model: POSTER_IMAGE_MODEL, prompt });
+    const image = result.data[0];
+    if (!image) {
+      throw new Error("The AI service did not return a generated poster image.");
+    }
+    generatedImage = await readGeneratedImage(image);
   } catch (cause) {
-    console.error("Could not connect to the Gemini image API.", cause);
-    throw new Error("Could not connect to Gemini. Check the server connection and try again.");
+    if (cause instanceof GatewayError) {
+      console.error("Announcement poster generation failed.", cause.toJSON());
+      throw new Error(describeGatewayFailure(cause));
+    }
+    throw cause;
   }
 
-  if (!response.ok) {
-    console.error(`Gemini image generation failed with HTTP ${response.status}.`);
-    throw new Error(
-      `Gemini image generation failed (HTTP ${response.status}). Check the API key and quota.`,
-    );
-  }
-
-  let payload: unknown;
-  try {
-    payload = await response.json();
-  } catch (cause) {
-    console.error("Gemini returned invalid JSON for an announcement poster.", cause);
-    throw new Error("Gemini returned an unreadable image response.");
-  }
-
-  const generatedImage = readGeneratedImage(payload);
-  if (
-    !/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(generatedImage.data)
-  ) {
-    throw new Error("Gemini returned invalid image data.");
-  }
-
-  const imageBytes = Buffer.from(generatedImage.data, "base64");
+  const imageBytes = generatedImage.bytes;
   if (imageBytes.byteLength === 0 || imageBytes.byteLength > MAX_IMAGE_BYTES) {
     throw new Error("The generated poster is empty or exceeds the 5 MB limit.");
   }
