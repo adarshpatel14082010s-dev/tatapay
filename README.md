@@ -62,12 +62,12 @@ directly from Supabase.
 Run `supabase/migrations/20261225160000_tatapay_inr_deposit_offers.sql` first
 if it has not already been applied, then run
 `supabase/migrations/20261225231300_tatapay_ai_announcement_posters.sql` once
-in the TataPay Supabase project before using poster generation. Add
-`GEMINI_API_KEY` as a server-side secret in the TataPay Lovable Cloud project;
-do not use a `VITE_` prefix or share the key in chat. Admins can generate a
+in the TataPay Supabase project before using poster generation. Poster
+generation runs through the Lovable AI Gateway with the project's managed
+`LOVABLE_API_KEY`; no separate Gemini key is needed. Admins can generate a
 poster from the announcement title and message in **Admin → Platform settings**.
-Each explicit generation sends the announcement text to Gemini and uses API
-quota. Save platform settings to publish the poster; the popup shows the saved
+Each explicit generation sends the announcement text to Gemini and uses
+workspace AI credits. Save platform settings to publish the poster; the popup shows the saved
 image and exact message once per app session.
 
 INR deposit orders allow up to three unpaid active orders per user. Cancelling

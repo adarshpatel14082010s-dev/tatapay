@@ -247,7 +247,7 @@ export function AdminSettings() {
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h3 className="text-sm font-semibold">AI announcement poster</h3>
-                <p className="mt-1 text-xs text-muted-foreground">Generate from the title and message above. Each click sends them to Gemini and uses API quota.</p>
+                <p className="mt-1 text-xs text-muted-foreground">Generate from the title and message above. Each click sends them to Gemini and uses workspace AI credits.</p>
               </div>
               <Button type="button" variant="outline" onClick={() => void generatePoster()} disabled={posterGenerating || busy || (!settings.announcement_title.trim() && !settings.announcement_body.trim())}>
                 <Sparkles size={16} /> {posterGenerating ? 'Generating…' : 'Generate with Gemini'}

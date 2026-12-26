@@ -18,3 +18,4 @@
 - Keep consumer withdrawal screens in shared fintech modules and submit payout requests through the balance-checking RPC so fund reservations remain server-enforced.
 - Keep the unconnected admin preview at /admin in its own workspace without the consumer bottom navigation; do not expose live financial records or mutations until server-enforced administrator access is connected.
 - Import the Cloud client from `src/lib/db.ts` (server: `src/lib/db.server.ts`) and table types from `src/lib/database-schema.ts`, not the generated integration files, so screens stay type-checked while the Cloud database lacks the tables.
+- Make AI model calls on the server through `@lovable.dev/ai-gateway` with the managed project key, not provider keys or direct provider URLs, so usage is billed and logged in one place.
