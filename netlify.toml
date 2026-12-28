@@ -1,8 +1,0 @@
-"$schema" = "https://open-api.netlify.com/netlify.schema.json"
-
-[build]
-publish = "dist"
-
-[build.environment]
-# These values are intentionally included in the browser bundle.
-SECRETS_SCAN_OMIT_KEYS = "SUPABASE_PUBLISHABLE_KEY,VITE_SUPABASE_PUBLISHABLE_KEY,SUPABASE_URL,VITE_SUPABASE_URL"
