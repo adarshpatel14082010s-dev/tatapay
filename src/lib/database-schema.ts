@@ -435,6 +435,45 @@ export type Database = {
         }
         Relationships: []
       }
+      support_reports: {
+        Row: {
+          created_at: string
+          description: string
+          id: string
+          issue_type: string
+          status: string
+          transaction_reference: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          description: string
+          id?: string
+          issue_type: string
+          status?: string
+          transaction_reference?: string | null
+          user_id?: string
+        }
+        Update: {
+          created_at?: string
+          description?: string
+          id?: string
+          issue_type?: string
+          status?: string
+          transaction_reference?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "support_reports_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       referrals: {
         Row: {
           created_at: string

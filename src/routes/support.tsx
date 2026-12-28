@@ -6,11 +6,16 @@ export const Route = createFileRoute("/support")({
   head: () => ({
     meta: [
       { title: "Support — TataPay" },
-      { name: "description", content: "Contact TataPay support and browse help information." },
+      {
+        name: "description",
+        content:
+          "Contact TataPay support, report deposit or withdrawal issues, and browse help information.",
+      },
       { property: "og:title", content: "Support — TataPay" },
       {
         property: "og:description",
-        content: "Contact TataPay support and browse help information.",
+        content:
+          "Contact TataPay support, report deposit or withdrawal issues, and browse help information.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
