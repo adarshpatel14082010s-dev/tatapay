@@ -128,6 +128,8 @@ function RootComponent() {
   }, []);
 
   useEffect(() => {
+    if (!isAllowedApp) return;
+
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((event) => {
@@ -136,7 +138,7 @@ function RootComponent() {
       if (event !== "SIGNED_OUT") queryClient.invalidateQueries();
     });
     return () => subscription.unsubscribe();
-  }, [router, queryClient]);
+  }, [isAllowedApp, router, queryClient]);
 
   return (
     <QueryClientProvider client={queryClient}>
