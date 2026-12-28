@@ -63,7 +63,7 @@ function reportUnhandledRejection(id: number, rejection: unknown) {
 
 // Dev-only: capability rejections in a simulator (no camera or similar hardware)
 // show a dismissible notice instead of the fatal developer error overlay.
-export function LovableSimulatorGuard({ children }: { children: ReactNode }) {
+export function SimulatorGuard({ children }: { children: ReactNode }) {
   const [notice, setNotice] = useState<string | null>(null);
 
   useEffect(() => {

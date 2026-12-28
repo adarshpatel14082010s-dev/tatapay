@@ -6,14 +6,13 @@ import Constants from 'expo-constants';
 import { AESEncryptionKey, AESSealedData, aesDecryptAsync, aesEncryptAsync } from 'expo-crypto';
 import * as SecureStore from 'expo-secure-store';
 import { AppState, Platform } from 'react-native';
-import { API_VERSION } from '../../lib/lovable-api-version';
+import { API_VERSION } from '../../lib/api-version';
 
 function isNewSupabaseApiKey(value: string): boolean {
   return value.startsWith('sb_publishable_') || value.startsWith('sb_secret_');
 }
 
-// Mirrors appVersion in lib/lovable-api.ts (the expo-backend-api skill client),
-// so a data call and a backend call from one build report the same App-Version.
+// Keep this aligned with the web client when sending the App-Version header.
 function appVersion(): string {
   const version = Constants.expoConfig?.version ?? '0.0.0';
   let build: string | number | null | undefined;
@@ -42,8 +41,6 @@ function headerSafe(value: string): string {
 function createSupabaseFetch(supabaseKey: string): typeof fetch {
   const version = headerSafe(appVersion());
   const apiVersion = headerSafe(API_VERSION);
-  // Static dot access, the one form Metro inlines at build time.
-  const buildKind = process.env.EXPO_PUBLIC_LOVABLE_BUILD_KIND;
   return (input, init) => {
     const headers = new Headers(
       typeof Request !== 'undefined' && input instanceof Request ? input.headers : undefined,
@@ -63,7 +60,6 @@ function createSupabaseFetch(supabaseKey: string): typeof fetch {
       // Cloud Proxy records these per data call.
       if (version && !headers.has('App-Version')) headers.set('App-Version', version);
       if (!headers.has('App-Platform')) headers.set('App-Platform', Platform.OS);
-      if (buildKind && !headers.has('App-Env')) headers.set('App-Env', buildKind);
       if (apiVersion && !headers.has('API-Version')) headers.set('API-Version', apiVersion);
     }
     return fetch(input, { ...init, headers });
@@ -173,7 +169,7 @@ function createSupabaseClient() {
       ...(!SUPABASE_URL ? ['EXPO_PUBLIC_SUPABASE_URL'] : []),
       ...(!SUPABASE_PUBLISHABLE_KEY ? ['EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY'] : []),
     ];
-    const message = `Missing Supabase environment variable(s): ${missing.join(', ')}. Connect Supabase in Lovable Cloud.`;
+    const message = `Missing Supabase environment variable(s): ${missing.join(', ')}. Configure the variables in your build environment.`;
     console.error(`[Supabase] ${message}`);
     throw new Error(message);
   }

@@ -9,10 +9,7 @@ import { useLayoutEffect } from "react";
 import { Platform } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
-import { LovablePreviewErrorReporter } from "../components/lovable-preview-error-reporter";
-import { isEmbeddedWeb, LovablePreviewSafeArea } from "../components/lovable-preview-safe-area";
-import { LovablePreviewTextSelection } from "../components/lovable-preview-text-selection";
-import { LovableSimulatorGuard } from "../components/lovable-simulator-guard";
+import { SimulatorGuard } from "../components/simulator-guard";
 import { platformStackOptions } from "../components/native/stackOptions";
 import { OSBridge } from "../components/os/OSBridge";
 import { ExpandHost } from "../components/ui/ExpandCard";
@@ -26,6 +23,13 @@ declare const document: {
 };
 
 const userInterfaceStyle = Constants.expoConfig?.userInterfaceStyle ?? "light";
+const browserWindow = Reflect.get(globalThis, "window");
+const isEmbeddedWeb =
+  Platform.OS === "web" &&
+  browserWindow !== null &&
+  typeof browserWindow === "object" &&
+  "parent" in browserWindow &&
+  browserWindow.parent !== browserWindow;
 
 // A screen opened directly by a reload gets the home screen under it, so back works.
 // Resolved from existing routes: an anchor naming a missing route throws on launch.
@@ -77,27 +81,22 @@ export default function RootLayout() {
     // Native gesture components need this root, and Expo Router does not provide it.
     <GestureHandlerRootView style={{ flex: 1 }}>
       <SafeAreaProvider>
-        <LovablePreviewErrorReporter>
-          <LovablePreviewSafeArea>
-            <LovableSimulatorGuard>
-              <ThemeProvider value={navigationThemes[scheme]}>
-                <LovablePreviewTextSelection />
-                <ReduceMotionSync />
-                <OSBridge />
-                <StatusBar style="auto" />
-                <ExpandHost>
-                  <Stack
-                    screenOptions={{
-                      headerShown: false,
-                      ...platformStackOptions,
-                    }}
-                  />
-                </ExpandHost>
-                <ToastHost />
-              </ThemeProvider>
-            </LovableSimulatorGuard>
-          </LovablePreviewSafeArea>
-        </LovablePreviewErrorReporter>
+        <SimulatorGuard>
+          <ThemeProvider value={navigationThemes[scheme]}>
+            <ReduceMotionSync />
+            <OSBridge />
+            <StatusBar style="auto" />
+            <ExpandHost>
+              <Stack
+                screenOptions={{
+                  headerShown: false,
+                  ...platformStackOptions,
+                }}
+              />
+            </ExpandHost>
+            <ToastHost />
+          </ThemeProvider>
+        </SimulatorGuard>
       </SafeAreaProvider>
     </GestureHandlerRootView>
   );

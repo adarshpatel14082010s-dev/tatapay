@@ -8,7 +8,7 @@ export default function HomeScreen() {
   const webViewRef = useRef<WebView>(null);
   const initialLoadComplete = useRef(false);
   const [loading, setLoading] = useState(true);
-  const fallbackUrl = "https://mintpay-transit-hop.lovable.app/auth";
+  const fallbackUrl = "https://zesty-raindrop-bf40e8.netlify.app/auth";
   const appUrl =
     Constants.expoConfig?.extra?.tatapayUrl?.toString().replace(/\/+$/, "") ?? fallbackUrl;
 

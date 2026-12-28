@@ -12,8 +12,8 @@ const resolveRequest = config.resolver.resolveRequest;
 config.resolver.resolveRequest = (context, moduleName, platform) =>
   (resolveRequest ?? context.resolveRequest)(context, moduleName === "three" ? "three/webgpu" : moduleName, platform);
 
-// Lovable sandboxes set METRO_CACHE_ROOT to a disk that survives restarts;
-// unset (e.g. an exported project), Metro keeps its default tmpdir cache.
+// Build environments can set METRO_CACHE_ROOT to a disk that survives restarts;
+// unset (e.g. a local build), Metro keeps its default tmpdir cache.
 if (process.env.METRO_CACHE_ROOT) {
   const crypto = require("crypto");
   const fs = require("fs");

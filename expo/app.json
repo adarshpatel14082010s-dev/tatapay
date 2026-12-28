@@ -22,7 +22,7 @@
       "output": "single"
     },
     "plugins": [
-      "./plugins/lovable-android-min-sdk",
+      "./plugins/android-min-sdk",
       "expo-router",
       "expo-asset",
       "expo-status-bar",
@@ -32,10 +32,10 @@
     ],
     "android": {
       "package": "com.tatapay.app",
-      "versionCode": 2
+      "versionCode": 3
     },
     "extra": {
-      "tatapayUrl": "https://mintpay-transit-hop.lovable.app/auth",
+      "tatapayUrl": "https://zesty-raindrop-bf40e8.netlify.app/auth",
       "router": {
         "asyncRoutes": {
           "web": true

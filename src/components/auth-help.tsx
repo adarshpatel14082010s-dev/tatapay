@@ -1,44 +1,41 @@
-import { useState } from 'react'
-import { useServerFn } from '@tanstack/react-start'
-import { Sparkles } from 'lucide-react'
-import { Button } from '@/components/ui/button'
-import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog'
-import { getAuthHelp } from '@/lib/auth-help.functions'
+import { useState } from "react";
+import { CircleHelp } from "lucide-react";
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 
 export function AuthHelp() {
-  const ask = useServerFn(getAuthHelp)
-  const [open, setOpen] = useState(false)
-  const [problem, setProblem] = useState('')
-  const [steps, setSteps] = useState('')
-  const [error, setError] = useState('')
-  const [busy, setBusy] = useState(false)
-
-  async function submit() {
-    setError(''); setSteps('')
-    if (problem.trim().length < 5) return setError('Please describe your problem in a few words.')
-    setBusy(true)
-    try {
-      const res = await ask({ data: { problem: problem.trim() } })
-      if (res.ok) setSteps(res.steps); else setError(res.error)
-    } catch { setError('Could not prepare help right now. Please try again later.') }
-    setBusy(false)
-  }
+  const [open, setOpen] = useState(false);
 
   return (
     <>
-      <button type="button" onClick={() => setOpen(true)} className="mx-auto mt-6 flex items-center gap-1.5 text-sm text-primary underline">
-        <Sparkles size={16} /> Login / Sign up problem? Get help
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        className="mx-auto mt-6 flex items-center gap-1.5 text-sm text-primary underline"
+      >
+        <CircleHelp size={16} /> Login / Sign up problem? Get help
       </button>
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="max-h-[85dvh] overflow-y-auto">
-          <DialogTitle>Get help with sign in</DialogTitle>
-          <DialogDescription>Describe your problem in short. AI-powered help will suggest steps. Never share your password.</DialogDescription>
-          <textarea className="min-h-24 w-full rounded-lg border border-border bg-card p-3 text-sm outline-none" maxLength={500} placeholder="e.g. Sign up karne par 'already registered' aa raha hai" value={problem} onChange={e => setProblem(e.target.value)} aria-label="Problem description" />
-          <Button onClick={submit} disabled={busy} className="rounded-full">{busy ? 'Preparing steps…' : 'Get steps'}</Button>
-          {error && <p className="error-text" role="alert">{error}</p>}
-          {steps && <div className="whitespace-pre-wrap rounded-lg bg-muted p-3 text-sm text-foreground">{steps}</div>}
+          <DialogTitle>Help with sign in</DialogTitle>
+          <DialogDescription>Try these steps. Never share your password or PIN.</DialogDescription>
+          <ul className="list-disc space-y-2 pl-5 text-sm text-muted-foreground">
+            <li>Use the 10-digit mobile number registered with your account.</li>
+            <li>If you already have an account, choose Sign in instead of Sign up.</li>
+            <li>
+              Check that your password is entered correctly. Password reset is not currently
+              available.
+            </li>
+          </ul>
+          <a
+            href="https://t.me/TataPay_suppport_bot"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-sm text-primary underline"
+          >
+            Contact TataPay support on Telegram
+          </a>
         </DialogContent>
       </Dialog>
     </>
-  )
+  );
 }
