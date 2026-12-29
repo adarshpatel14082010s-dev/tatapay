@@ -23,6 +23,7 @@
     },
     "plugins": [
       "./plugins/android-min-sdk",
+      "./plugins/android-arm-abis",
       "expo-router",
       "expo-asset",
       "expo-status-bar",
@@ -32,10 +33,10 @@
     ],
     "android": {
       "package": "com.tatapay.app",
-      "versionCode": 3
+      "versionCode": 4
     },
     "extra": {
-      "tatapayUrl": "https://zesty-raindrop-bf40e8.netlify.app/auth",
+      "tatapayUrl": "https://tatapay.netlify.app/auth",
       "router": {
         "asyncRoutes": {
           "web": true

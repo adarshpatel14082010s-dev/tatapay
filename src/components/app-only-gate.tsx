@@ -41,7 +41,8 @@ const steps = [
 ];
 
 export function AppOnlyGate() {
-  const configuredApkUrl = import.meta.env["VITE_ANDROID_APK_URL"];
+  const configuredApkUrl =
+    import.meta.env["VITE_ANDROID_APK_URL"] ?? "https://tatapay.netlify.app/download";
   const apkDownloadUrl = getAndroidApkDownloadUrl(configuredApkUrl);
 
   return (
